@@ -1,0 +1,2504 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light" data-accent="blue">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modernika — Libadwaita Arayüz Kiti</title>
+<script>
+  try {
+    var t = localStorage.getItem('sade-theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+    var a = localStorage.getItem('sade-accent');
+    if (a) document.documentElement.dataset.accent = a;
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════
+   SADE — libadwaita esintili bileşen kiti
+   Cantarell + JetBrains Mono · Lucide · açık/koyu · 9 vurgu
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Renk belirteçleri ── */
+:root {
+  color-scheme: light;
+  --font: 'Cantarell', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --ease: cubic-bezier(.25, .8, .25, 1);
+
+  --blue: #3584e4; --green: #2ec27e; --yellow: #e5a50a; --orange: #ff7800;
+  --red: #e01b24; --purple: #9141ac; --teal: #2190a4; --pink: #d56199;
+
+  --window: #fafafa; --view: #ffffff; --headerbar: #ebebeb; --sidebar: #f0f0f0;
+  --card: #ffffff; --popover: #ffffff; --dialog: #fafafa; --field: #ffffff;
+
+  --hover: rgba(0, 0, 0, .055); --active: rgba(0, 0, 0, .10);
+  --border: rgba(0, 0, 0, .12); --border-strong: rgba(0, 0, 0, .19);
+  --track: rgba(0, 0, 0, .14);
+
+  --text: rgba(0, 0, 0, .84); --dim: rgba(0, 0, 0, .56); --faint: rgba(0, 0, 0, .36);
+
+  --btn: rgba(0, 0, 0, .085); --btn-h: rgba(0, 0, 0, .125); --btn-a: rgba(0, 0, 0, .18);
+  --seg-active: #ffffff;
+
+  --accent: #3584e4;
+  --accent-ink: color-mix(in srgb, var(--accent) 80%, #000);
+  --accent-h: color-mix(in srgb, var(--accent) 88%, #fff);
+  --accent-a: color-mix(in srgb, var(--accent) 82%, #000);
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+
+  --destructive: #e01b24; --destructive-h: #c81e26;
+  --ok: #1f8f5f; --warn: #a06a00; --err: #c01c28;
+  --ok-soft: rgba(46, 194, 126, .14); --warn-soft: rgba(229, 165, 10, .16); --err-soft: rgba(224, 27, 36, .11);
+
+  --sh-sm: 0 1px 2px rgba(0, 0, 0, .07), 0 1px 3px rgba(0, 0, 0, .06);
+  --sh: 0 2px 6px rgba(0, 0, 0, .10), 0 10px 26px rgba(0, 0, 0, .14);
+
+  --r-sm: 6px; --r-md: 9px; --r-lg: 12px; --pill: 999px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --window: #222226; --view: #1d1d20; --headerbar: #2e2e32; --sidebar: #2a2a2e;
+  --card: #303034; --popover: #38383c; --dialog: #36363a; --field: #1d1d20;
+
+  --hover: rgba(255, 255, 255, .07); --active: rgba(255, 255, 255, .12);
+  --border: rgba(255, 255, 255, .12); --border-strong: rgba(255, 255, 255, .19);
+  --track: rgba(255, 255, 255, .15);
+
+  --text: rgba(255, 255, 255, .86); --dim: rgba(255, 255, 255, .56); --faint: rgba(255, 255, 255, .32);
+
+  --btn: rgba(255, 255, 255, .10); --btn-h: rgba(255, 255, 255, .145); --btn-a: rgba(255, 255, 255, .20);
+  --seg-active: #4a4a50;
+
+  --accent-ink: color-mix(in srgb, var(--accent) 60%, #fff);
+  --accent-h: color-mix(in srgb, var(--accent) 86%, #fff);
+  --accent-a: color-mix(in srgb, var(--accent) 84%, #000);
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+
+  --destructive: #c01c28; --destructive-h: #d42a35;
+  --ok: #57c98d; --warn: #e5a50a; --err: #ff7b72;
+  --ok-soft: rgba(87, 201, 141, .15); --warn-soft: rgba(229, 165, 10, .15); --err-soft: rgba(255, 123, 114, .14);
+
+  --sh-sm: 0 1px 2px rgba(0, 0, 0, .35), 0 1px 4px rgba(0, 0, 0, .3);
+  --sh: 0 4px 12px rgba(0, 0, 0, .45), 0 14px 36px rgba(0, 0, 0, .5);
+}
+
+/* 9 GNOME vurgu rengi */
+html[data-accent="blue"]   { --accent: #3584e4; }
+html[data-accent="teal"]   { --accent: #2190a4; }
+html[data-accent="green"]  { --accent: #3a944a; }
+html[data-accent="yellow"] { --accent: #c88800; }
+html[data-accent="orange"] { --accent: #ed5b00; }
+html[data-accent="red"]    { --accent: #e62d42; }
+html[data-accent="pink"]   { --accent: #d56199; }
+html[data-accent="purple"] { --accent: #9141ac; }
+html[data-accent="slate"]  { --accent: #6f8396; }
+
+/* ── Temel ── */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--window); scroll-behavior: smooth; scroll-padding-top: 72px; }
+html.is-locked, html.is-locked body { overflow: hidden; }
+body {
+  margin: 0; font-family: var(--font); font-size: 14.5px; line-height: 1.5;
+  background: var(--window); color: var(--text);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+h1, h2, h3, h4, p { margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: var(--accent-ink); }
+.lucide { width: 18px; height: 18px; flex-shrink: 0; vertical-align: middle; }
+:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+
+.skip-link {
+  position: fixed; left: 12px; top: -60px; z-index: 200; padding: 8px 14px;
+  background: var(--accent); color: #fff; border-radius: var(--r-sm); font-weight: 700;
+  text-decoration: none; transition: top .18s var(--ease);
+}
+.skip-link:focus { top: 12px; }
+
+/* ── Başlık çubuğu ── */
+.topbar {
+  position: sticky; top: 0; z-index: 50; height: 52px; padding: 0 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  background: var(--headerbar); border-bottom: 1px solid var(--border);
+  transition: background .2s var(--ease);
+}
+.brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.brand__mark { width: 34px; height: 34px; display: grid; place-items: center; flex-shrink: 0; }
+.brand__mark svg { width: 100%; height: 100%; display: block; }
+.brand__name { margin: 0; font-weight: 700; font-size: 15.5px; line-height: 1.25; letter-spacing: -.01em; }
+.brand__meta { color: var(--dim); font-size: 12.5px; margin-left: 4px; white-space: nowrap; }
+.topbar__actions { display: flex; align-items: center; gap: 6px; }
+.theme-btn .lucide-sun { display: none; }
+html[data-theme="dark"] .theme-btn .lucide-sun { display: inline-block; }
+html[data-theme="dark"] .theme-btn .lucide-moon { display: none; }
+.theme-btn .lbl-dark { display: none; }
+html[data-theme="dark"] .theme-btn .lbl-dark { display: inline; }
+html[data-theme="dark"] .theme-btn .lbl-light { display: none; }
+.theme-btn__icon { display: inline-grid; place-items: center; }
+.theme-btn__icon > * { grid-area: 1 / 1; }
+.theme-btn.is-switching .theme-btn__icon { animation: themeIconIn .5s var(--ease); }
+@keyframes themeIconIn { from { transform: rotate(-70deg) scale(.55); opacity: .3; } to { transform: none; opacity: 1; } }
+html.theme-vt *, html.theme-vt *::before, html.theme-vt *::after { transition: none !important; }
+::view-transition, ::view-transition-group(*), ::view-transition-image-pair(*), ::view-transition-old(*), ::view-transition-new(*) { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: themeReveal .54s cubic-bezier(.22, .8, .25, 1) both; }
+@keyframes themeReveal {
+  from { clip-path: circle(0 at var(--theme-vt-x, 50vw) var(--theme-vt-y, 26px)); }
+  to { clip-path: circle(var(--theme-vt-r, 150vmax) at var(--theme-vt-x, 50vw) var(--theme-vt-y, 26px)); }
+}
+
+/* ── Sayfa yerleşimi ── */
+.page { max-width: 1060px; margin: 0 auto; padding: 14px 28px 90px; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 0 10px; }
+.toc a {
+  display: inline-flex; align-items: center; gap: 6px; height: 27px; padding: 0 11px;
+  border-radius: var(--pill); background: var(--btn); color: var(--dim);
+  font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.toc a b { font-family: var(--mono); font-weight: 500; font-size: 10.5px; color: var(--faint); }
+.toc a:hover { background: var(--btn-h); color: var(--text); }
+
+.section { padding: 30px 0 6px; border-top: 1px solid var(--border); scroll-margin-top: 64px; }
+.section:first-of-type { border-top: 0; padding-top: 18px; }
+.section-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.section-num { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--accent-ink); letter-spacing: .03em; }
+.section-title { font-size: 20px; font-weight: 700; letter-spacing: -.015em; }
+.section-desc { color: var(--dim); font-size: 13.5px; margin-bottom: 20px; max-width: 72ch; }
+
+.sub {
+  display: flex; align-items: center; gap: 8px; margin: 22px 0 9px;
+  font-size: 12px; font-weight: 700; color: var(--dim);
+}
+.sub:first-child { margin-top: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.row + .row { margin-top: 10px; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 34px; align-items: start; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 26px; align-items: start; }
+.muted { color: var(--dim); }
+.mono { font-family: var(--mono); font-size: 12px; }
+.hint { color: var(--dim); font-size: 12.5px; }
+.status-line { color: var(--dim); font-size: 12.5px; margin-left: 2px; }
+
+/* ── Düğmeler ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 34px; padding: 0 14px; border: 0; border-radius: var(--r-sm);
+  background: var(--btn); color: var(--text); font-family: inherit; font-size: 14px;
+  font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; user-select: none;
+  transition: background .16s var(--ease), color .16s, opacity .16s, transform .08s;
+}
+.btn:hover { background: var(--btn-h); }
+.btn:active { background: var(--btn-a); transform: translateY(.5px); }
+.btn .lucide { width: 16px; height: 16px; }
+.btn--suggested { background: var(--accent); color: #fff; }
+.btn--suggested:hover { background: var(--accent-h); }
+.btn--suggested:active { background: var(--accent-a); }
+.btn--destructive { background: var(--destructive); color: #fff; }
+.btn--destructive:hover { background: var(--destructive-h); }
+.btn--flat { background: transparent; }
+.btn--flat:hover { background: var(--hover); }
+.btn--flat:active { background: var(--active); }
+.btn--accent { background: transparent; color: var(--accent-ink); }
+.btn--accent:hover { background: var(--accent-soft); }
+.btn--pill { border-radius: var(--pill); padding: 0 17px; }
+.btn--circular { width: 34px; padding: 0; border-radius: var(--pill); }
+.btn--icon { width: 34px; padding: 0; }
+.btn--sm { height: 28px; padding: 0 10px; font-size: 13px; gap: 5px; }
+.btn--sm.btn--circular, .btn--sm.btn--icon { width: 28px; padding: 0; }
+.btn--sm .lucide { width: 14px; height: 14px; }
+.btn--lg { height: 42px; padding: 0 19px; font-size: 15px; border-radius: 8px; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: default; pointer-events: none; }
+.btn--toggle[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.btn--toggle[aria-pressed="true"]:hover { background: var(--accent-h); }
+.btn-group { display: inline-flex; }
+.btn-group .btn { border-radius: 0; }
+.btn-group .btn:first-child { border-radius: var(--r-sm) 0 0 var(--r-sm); }
+.btn-group .btn:last-child { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.btn-group .btn + .btn { box-shadow: inset 1px 0 0 var(--border); }
+
+.btn .btn__spin, .btn .btn__ok { display: none; }
+.btn.is-loading .btn__pre { display: none; }
+.btn.is-loading .btn__spin { display: inline-block; }
+.btn.is-done .btn__pre { display: none; }
+.btn.is-done .btn__ok { display: inline-flex; }
+
+/* ── Dönen yükleyici ── */
+.spinner {
+  display: inline-block; width: 16px; height: 16px; flex-shrink: 0;
+  border: 2px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-top-color: currentColor; border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+.spinner--lg { width: 26px; height: 26px; border-width: 3px; }
+.spinner--xl { width: 40px; height: 40px; border-width: 3.5px; }
+.spinner--accent { color: var(--accent-ink); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Alanlar (entry) ── */
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field__label { font-size: 12.5px; font-weight: 700; color: var(--dim); }
+.entry {
+  display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 9px 0 11px;
+  min-width: 0; background: var(--field); border: 1px solid var(--border); border-radius: var(--r-sm);
+  transition: border-color .15s, box-shadow .15s, background .2s;
+}
+.entry:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.entry > .lucide { width: 16px; height: 16px; color: var(--dim); }
+.entry__input {
+  flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: none;
+  font-size: 14px; line-height: 1.2; color: var(--text);
+}
+.entry__input::placeholder { color: var(--faint); }
+.entry__btn {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 5px;
+  color: var(--dim); flex-shrink: 0; transition: background .14s, color .14s;
+}
+.entry__btn:hover { background: var(--hover); color: var(--text); }
+.entry__btn .lucide { width: 15px; height: 15px; }
+.entry--pill { border-radius: var(--pill); padding: 0 6px 0 13px; }
+.entry--area { height: auto; align-items: flex-start; padding: 9px 11px; }
+.entry--area .entry__input { min-height: 72px; resize: vertical; line-height: 1.5; font-family: inherit; }
+.entry__clear { display: none; }
+.entry.has-value .entry__clear { display: grid; }
+.entry[data-reveal="true"] .eye-on { display: none; }
+.entry .eye-off { display: none; }
+.entry[data-reveal="true"] .eye-off { display: inline-flex; }
+.entry .eye-on { display: inline-flex; }
+.field.is-invalid .entry, .entry.is-invalid { border-color: var(--err); box-shadow: 0 0 0 2px var(--err-soft); }
+.field__msg { font-size: 12px; line-height: 1.35; min-height: 17px; color: var(--dim); }
+.field.is-invalid .field__msg { color: var(--err); }
+.field.is-valid .field__msg { color: var(--ok); }
+.counter { font-family: var(--mono); font-size: 11px; color: var(--dim); text-align: right; }
+.counter.is-near { color: var(--warn); }
+
+/* ── Anahtar (switch) ── */
+.switch {
+  position: relative; width: 46px; height: 26px; border-radius: var(--pill); background: var(--track);
+  flex-shrink: 0; transition: background .18s var(--ease);
+}
+.switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+  transition: transform .2s var(--ease);
+}
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"]::after { transform: translateX(20px); }
+
+/* ── Onay kutusu ve radyo ── */
+.check, .check-box, .radio-box {
+  position: relative; width: 20px; height: 20px; flex-shrink: 0; display: inline-grid; place-items: center;
+  border: 1.5px solid var(--border-strong); background: transparent;
+  transition: background .15s, border-color .15s;
+}
+.check, .check-box { border-radius: 5px; }
+.radio-box, .radio { border-radius: 50%; }
+.check[aria-checked="true"], .check[aria-checked="mixed"],
+.checkrow[aria-checked="true"] .check-box, .checkrow[aria-checked="mixed"] .check-box,
+tr.is-selected .check { background: var(--accent); border-color: var(--accent); }
+.check::after, .check-box::after {
+  content: ""; width: 10px; height: 6px; border-left: 2px solid #fff; border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1px) scale(0); transition: transform .15s var(--ease);
+}
+.check[aria-checked="true"]::after, .checkrow[aria-checked="true"] .check-box::after { transform: rotate(-45deg) translate(1px, -1px) scale(1); }
+.check[aria-checked="mixed"]::after, .checkrow[aria-checked="mixed"] .check-box::after {
+  width: 10px; height: 0; border-left: 0; border-bottom: 2px solid #fff; transform: none;
+}
+.radio-box::after, .radio::after {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-ink);
+  transform: scale(0); transition: transform .16s var(--ease);
+}
+.checkrow[role="radio"][aria-checked="true"] .radio-box { border-color: var(--accent); }
+.checkrow[role="radio"][aria-checked="true"] .radio-box::after { transform: scale(1); }
+
+/* ── Açılır seçim, menü ve ipuçları ── */
+.dropdown { position: relative; display: inline-block; min-width: 230px; max-width: 100%; }
+.dropdown__trigger {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 36px; padding: 0 9px 0 12px;
+  background: var(--field); border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-size: 14px; text-align: left; transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.dropdown__trigger:hover { background: var(--popover); }
+.dropdown__trigger[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.dropdown__value { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dropdown__trigger > .lucide { width: 16px; height: 16px; color: var(--dim); transition: transform .2s var(--ease); }
+.dropdown__trigger[aria-expanded="true"] > .lucide { transform: rotate(180deg); }
+
+.popover {
+  position: absolute; z-index: 65; min-width: 200px; padding: 6px; background: var(--popover);
+  border-radius: var(--r-lg); box-shadow: var(--sh), 0 0 0 1px var(--border);
+}
+.popover.is-open { animation: popIn .16s var(--ease); }
+@keyframes popIn { from { opacity: 0; transform: translateY(-4px) scale(.97); } to { opacity: 1; transform: none; } }
+.dropdown__menu { left: 0; top: calc(100% + 6px); width: 100%; min-width: 200px; }
+.option {
+  display: flex; align-items: center; gap: 9px; width: 100%; height: 34px; padding: 0 9px;
+  border-radius: var(--r-sm); font-size: 14px; text-align: left; color: var(--text);
+}
+.option + .option { margin-top: 2px; }
+.option:hover, .option:focus { background: var(--hover); outline: none; }
+.option .lucide { width: 15px; height: 15px; color: var(--accent-ink); opacity: 0; }
+.option[aria-selected="true"] { font-weight: 700; }
+.option[aria-selected="true"] .lucide { opacity: 1; }
+
+.menu { min-width: 224px; }
+.menu__item {
+  display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 9px;
+  border-radius: var(--r-sm); font-size: 14px; text-align: left; color: var(--text); white-space: nowrap;
+}
+.menu__item .lucide { width: 16px; height: 16px; color: var(--dim); }
+.menu__item + .menu__item { margin-top: 2px; }
+.menu__item:hover, .menu__item:focus { background: var(--hover); outline: none; }
+.menu__sep { height: 1px; margin: 6px 4px; background: var(--border); }
+.menu__item--destructive, .menu__item--destructive .lucide { color: var(--err); }
+
+[data-tip] { position: relative; }
+[data-tip]::after {
+  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 9px);
+  transform: translate(-50%, 3px); padding: 5px 9px; border-radius: 6px;
+  background: #2e2e32; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .12s, transform .12s; z-index: 90;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .22);
+}
+html[data-theme="dark"] [data-tip]::after { background: #eaeaea; color: #1d1d20; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: .3s; }
+
+/* ── Görünüm değiştirici (sekmeler) ── */
+.view-switcher {
+  position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  padding: 3px; background: var(--btn); border-radius: var(--pill); max-width: 100%;
+}
+.view-switcher__indicator {
+  position: absolute; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: var(--pill);
+  background: var(--seg-active); box-shadow: var(--sh-sm);
+  transition: transform .28s var(--ease), width .28s var(--ease);
+}
+.vs-tab {
+  position: relative; z-index: 1; height: 30px; padding: 0 20px; border-radius: var(--pill);
+  font-size: 14px; font-weight: 700; color: var(--dim); white-space: nowrap; transition: color .18s;
+}
+.vs-tab:hover { color: var(--text); }
+.vs-tab[aria-selected="true"] { color: var(--text); }
+.vs-panel { padding-top: 16px; animation: panelIn .24s var(--ease); }
+@keyframes panelIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+/* ── Kutulu listeler ve satırlar ── */
+.boxed-list {
+  background: var(--card); border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: 0 0 0 1px var(--border), var(--sh-sm);
+}
+.boxed-list > * + * { border-top: 1px solid var(--border); }
+.adw-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 10px 14px;
+  text-align: left; color: var(--text);
+}
+.adw-row--button { cursor: pointer; transition: background .14s; }
+.adw-row--button:hover { background: var(--hover); }
+.adw-row--button:active { background: var(--active); }
+.adw-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.adw-row__title { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+.adw-row__sub { font-size: 12.5px; color: var(--dim); line-height: 1.4; }
+.adw-row__lead { width: 22px; height: 22px; display: grid; place-items: center; color: var(--dim); flex-shrink: 0; }
+.adw-row__lead .lucide { width: 18px; height: 18px; }
+.adw-row__suffix { display: flex; align-items: center; gap: 8px; color: var(--dim); font-size: 13px; flex-shrink: 0; }
+.adw-row__chev { width: 16px; height: 16px; color: var(--faint); }
+.adw-row--static { cursor: default; }
+.adw-row .slider-row { flex: 1; }
+.expander { transition: background .18s var(--ease); }
+.expander.is-open { background: var(--hover); }
+.expander.is-open .expander__trigger:hover, .expander.is-open .expander__trigger:active { background: transparent; }
+.expander__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .26s var(--ease); }
+.expander.is-open .expander__panel { grid-template-rows: 1fr; }
+.expander__inner { overflow: hidden; min-height: 0; }
+.expander__body { padding: 0 14px 15px 46px; color: var(--dim); font-size: 13px; line-height: 1.55; }
+.expander__chev { transition: transform .22s var(--ease); }
+.expander.is-open .expander__chev { transform: rotate(180deg); }
+
+/* ── Kaydırıcı, ilerleme, seviye ── */
+.slider-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.slider-row > .lucide { width: 17px; height: 17px; color: var(--dim); }
+.slider {
+  position: relative; flex: 1; min-width: 110px; height: 34px; display: flex; align-items: center;
+  cursor: pointer; touch-action: none;
+}
+.slider__track { position: relative; width: 100%; height: 4px; border-radius: 99px; background: var(--track); }
+.slider__fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--accent); width: calc(var(--p, 50) * 1%); }
+.slider__thumb {
+  position: absolute; top: 50%; left: calc(var(--p, 50) * 1%); width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; border: 1px solid var(--border-strong); box-shadow: 0 1px 4px rgba(0, 0, 0, .28);
+  transform: translate(-50%, -50%); transition: box-shadow .15s;
+}
+.slider:hover .slider__thumb { box-shadow: 0 1px 4px rgba(0, 0, 0, .3), 0 0 0 6px var(--accent-soft); }
+.slider:focus-visible { outline: none; }
+.slider:focus-visible .slider__thumb { box-shadow: 0 0 0 2px var(--window), 0 0 0 4px color-mix(in srgb, var(--accent) 65%, transparent); }
+.slider.is-dragging .slider__thumb { transition: none; box-shadow: 0 1px 6px rgba(0, 0, 0, .35), 0 0 0 8px var(--accent-soft); }
+.slider__value { min-width: 44px; text-align: right; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--dim); font-variant-numeric: tabular-nums; }
+
+.progress { position: relative; height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.progress__fill { height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .16s linear; }
+.progress--indeterminate .progress__fill { width: 38%; transition: none; animation: indet 1.25s var(--ease) infinite; }
+@keyframes indet { from { transform: translateX(-110%); } to { transform: translateX(290%); } }
+.level-bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; flex: 1; }
+.level-bar span { height: 8px; border-radius: 2px; background: var(--track); transition: background .2s; }
+.level-bar span.is-on { background: var(--accent); }
+
+/* ── Bildirim çubukları, toast, diyalog ── */
+.banner { display: flex; align-items: flex-start; gap: 10px; padding: 10px 9px 10px 13px; border-radius: var(--r-md); background: var(--btn); font-size: 13.5px; line-height: 1.45; }
+.banner > .lucide { width: 17px; height: 17px; margin-top: 1px; flex-shrink: 0; color: var(--dim); }
+.banner__text { flex: 1; min-width: 0; }
+.banner__text b { font-weight: 700; }
+.banner--info { background: var(--accent-soft); } .banner--info > .lucide { color: var(--accent-ink); }
+.banner--success { background: var(--ok-soft); } .banner--success > .lucide { color: var(--ok); }
+.banner--warning { background: var(--warn-soft); } .banner--warning > .lucide { color: var(--warn); }
+.banner--error { background: var(--err-soft); } .banner--error > .lucide { color: var(--err); }
+.banner__close { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: var(--dim); flex-shrink: 0; margin: -2px -2px -2px 0; }
+.banner__close:hover { background: var(--hover); color: var(--text); }
+.banner__close .lucide { width: 14px; height: 14px; }
+
+.toast-host {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 130;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(92vw, 480px); pointer-events: none;
+}
+.toast {
+  pointer-events: auto; display: flex; align-items: center; gap: 10px; max-width: 100%;
+  padding: 10px 9px 10px 15px; border-radius: var(--r-lg); background: #2b2b2f; color: #fff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .3); font-size: 14px; animation: toastIn .26s var(--ease);
+}
+html[data-theme="dark"] .toast { background: #3d3d43; box-shadow: 0 6px 24px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .08); }
+.toast.is-leaving { opacity: 0; transform: translateY(8px); transition: opacity .18s, transform .18s; }
+.toast__icon { width: 17px; height: 17px; flex-shrink: 0; display: grid; place-items: center; line-height: 0; color: #d0d0d4; }
+.toast--success .toast__icon { color: #57e389; }
+.toast--error .toast__icon { color: #ff7b72; }
+.toast__text { flex: 1; min-width: 0; line-height: 1.35; }
+.toast__text b { font-weight: 700; }
+.toast__action { height: 30px; padding: 0 10px; border-radius: 6px; font-weight: 700; font-size: 13.5px; color: color-mix(in srgb, var(--accent) 42%, #fff); flex-shrink: 0; }
+.toast__action:hover { background: rgba(255, 255, 255, .1); }
+.toast__close { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: rgba(255, 255, 255, .7); flex-shrink: 0; }
+.toast__close:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.toast__close .lucide { width: 14px; height: 14px; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+
+.dialog-backdrop {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px;
+  background: rgba(0, 0, 0, .34); opacity: 0; transition: opacity .18s;
+}
+.dialog-backdrop.is-open { opacity: 1; }
+.dialog {
+  width: min(420px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: 22px 22px 18px;
+  background: var(--dialog); border-radius: var(--r-lg); text-align: center;
+  box-shadow: var(--sh), 0 0 0 1px var(--border); transform: scale(.96); transition: transform .2s var(--ease);
+}
+.dialog-backdrop.is-open .dialog { transform: none; }
+.dialog h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; outline: none; }
+.dialog p { color: var(--dim); font-size: 13.5px; line-height: 1.5; }
+.dialog__actions { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+.dialog--form { text-align: left; }
+.dialog--form .dialog__actions { justify-content: flex-end; }
+.dialog form { margin-top: 16px; }
+
+/* ── Tablo ── */
+.table-box { background: var(--card); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 0 0 1px var(--border), var(--sh-sm); }
+.table-scroll { overflow-x: auto; }
+.data-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; text-align: left; }
+.data-table th { height: 42px; padding: 0 14px; font-size: 12px; font-weight: 700; color: var(--dim); border-bottom: 1px solid var(--border); white-space: nowrap; vertical-align: middle; }
+.data-table td { height: 48px; padding: 0 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table tbody tr { transition: background .14s; }
+.data-table tbody tr:hover { background: var(--hover); }
+.data-table tbody tr.is-selected { background: var(--accent-soft); }
+.data-table th:first-child, .data-table td:first-child { width: 46px; padding-right: 0; }
+.th-sort { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 6px; margin-left: -6px; border-radius: 5px; font-size: 12px; font-weight: 700; color: var(--dim); }
+.th-sort:hover { background: var(--hover); color: var(--text); }
+.th-sort .lucide { width: 13px; height: 13px; opacity: .4; transition: transform .18s var(--ease), opacity .15s; }
+th[aria-sort="ascending"] .th-sort, th[aria-sort="descending"] .th-sort { color: var(--text); }
+th[aria-sort="ascending"] .th-sort .lucide, th[aria-sort="descending"] .th-sort .lucide { opacity: 1; color: var(--accent-ink); }
+th[aria-sort="descending"] .th-sort .lucide { transform: rotate(180deg); }
+.td-main { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.td-avatar { width: 26px; height: 26px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-ink); display: grid; place-items: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.td-dim { color: var(--dim); font-family: var(--mono); font-size: 12px; }
+.table-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 42px; padding: 8px 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--dim); }
+
+/* ── Rozet, etiket, avatar, kbd ── */
+.badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--btn); color: var(--text); font-size: 11px; font-weight: 700; line-height: 1; }
+.badge--accent { background: var(--accent); color: #fff; }
+.badge--soft { background: var(--accent-soft); color: var(--accent-ink); }
+.badge--error { background: var(--destructive); color: #fff; }
+.badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.tag { display: inline-flex; align-items: center; gap: 5px; height: 27px; padding: 0 11px; border-radius: 99px; background: var(--btn); color: var(--text); font-size: 12.5px; font-weight: 700; transition: background .15s, color .15s; }
+.tag:hover { background: var(--btn-h); }
+.tag[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; display: inline-grid; place-items: center; flex-shrink: 0; background: var(--av, var(--accent)); color: #fff; font-size: 13px; font-weight: 700; box-shadow: 0 0 0 2px var(--window); user-select: none; }
+.avatar--sm { width: 28px; height: 28px; font-size: 11px; }
+.avatar--lg { width: 52px; height: 52px; font-size: 16px; }
+.avatar-stack { display: flex; }
+.avatar-stack .avatar + .avatar { margin-left: -9px; }
+.avatar--teal { --av: #2190a4; } .avatar--green { --av: #3a944a; } .avatar--orange { --av: #c75300; } .avatar--purple { --av: #9141ac; } .avatar--pink { --av: #b5517f; }
+kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 5px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 1.5px 0 var(--border-strong); font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--text); }
+
+/* ── Durum sayfaları ── */
+.status { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 26px 16px; max-width: 360px; margin: 0 auto; }
+.status__icon { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--btn); color: var(--dim); margin-bottom: 8px; }
+.status__icon .lucide { width: 36px; height: 36px; stroke-width: 1.5; }
+.status h3 { font-size: 17px; font-weight: 700; }
+.status p { font-size: 13.5px; color: var(--dim); line-height: 1.5; }
+.status .btn { margin-top: 12px; }
+/* ── Renk, tipografi, ikon gösterimleri ── */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 12px; }
+.token { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.token__chip { height: 46px; border-radius: 9px; background: var(--c); box-shadow: inset 0 0 0 1px var(--border); }
+.token__name { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--text); }
+.token__use { font-size: 11.5px; color: var(--dim); line-height: 1.25; }
+.accents { display: flex; flex-wrap: wrap; gap: 10px; }
+.accent-swatch { width: 30px; height: 30px; border-radius: 50%; background: var(--sw); display: grid; place-items: center; color: #fff; transition: transform .15s var(--ease); }
+.accent-swatch:hover { transform: scale(1.08); }
+.accent-swatch .lucide { width: 15px; height: 15px; stroke-width: 3; opacity: 0; transition: opacity .15s; }
+.accent-swatch[aria-pressed="true"] .lucide { opacity: 1; }
+.accent-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--window), 0 0 0 4px var(--sw); }
+.type-row { display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.type-row:last-child { border-bottom: 0; }
+.type-row__label { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.type-row__spec { font-family: var(--mono); font-size: 10.5px; color: var(--faint); margin-left: 6px; }
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
+.icon-cell { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 12px 4px 9px; border-radius: 9px; color: var(--text); transition: background .14s; }
+.icon-cell:hover { background: var(--hover); }
+.icon-cell .lucide { width: 21px; height: 21px; stroke-width: 1.9; }
+.icon-cell span { font-family: var(--mono); font-size: 9.5px; color: var(--dim); white-space: nowrap; }
+
+.toast__icon .lucide { width: 17px; height: 17px; display: block; }
+
+/* ── Yardımcılar ── */
+.w-280 { width: min(280px, 100%); }
+.w-320 { width: min(320px, 100%); }
+.demo-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px 30px; align-items: start; }
+.stack-sm { display: flex; flex-direction: column; gap: 8px; max-width: 540px; }
+.spin-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.site-footer { border-top: 1px solid var(--border); padding: 22px 28px 32px; color: var(--dim); font-size: 12.5px; }
+.site-footer__in { max-width: 1060px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: flex-end; }
+.site-footer a { color: var(--dim); font-weight: 700; text-decoration: none; }
+.site-footer a:hover { color: var(--text); }
+
+@media (max-width: 820px) {
+  .page { padding: 10px 18px 70px; }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .topbar { padding: 0 14px; }
+  .brand__meta { display: none; }
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .type-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .view-switcher { display: grid; width: 100%; }
+  .vs-tab { padding: 0 10px; }
+  .expander__body { padding-left: 14px; }
+  .site-footer { padding: 20px 18px 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .spinner { animation-duration: 1.2s !important; animation-iteration-count: infinite !important; }
+  .progress--indeterminate .progress__fill { animation-duration: 2s !important; animation-iteration-count: infinite !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#icerik">İçeriğe atla</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand__mark" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256" width="256" height="256">
+  <title>Modernika</title>
+  <defs>
+    <!-- ucu buz beyazı, merkezi kutup mavisi -->
+    <linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="0" y1="-92" x2="0" y2="0">
+      <stop offset="0" stop-color="#e6f7ff"/>
+      <stop offset="0.55" stop-color="#88c0d0"/>
+      <stop offset="1" stop-color="#5e81ac"/>
+    </linearGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3a4d"/>
+      <stop offset="1" stop-color="#18222e"/>
+    </linearGradient>
+
+    <!-- tek kol: ana gövde + iki çift dal -->
+    <g id="arm" fill="none" stroke="url(#ice)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -10 V-90"/>
+      <path d="M-25 -84 L0 -60 L25 -84"/>
+      <path d="M-15 -52 L0 -37 L15 -52"/>
+    </g>
+  </defs>
+
+  <circle cx="128" cy="128" r="122" fill="url(#disc)"/>
+  <circle cx="128" cy="128" r="122" fill="none" stroke="#88c0d0" stroke-opacity="0.35" stroke-width="3"/>
+
+  <g transform="translate(128 128)">
+    <use href="#arm" xlink:href="#arm"/>
+    <use href="#arm" xlink:href="#arm" transform="rotate(60)"/>
+    <use href="#arm" xlink:href="#arm" transform="rotate(120)"/>
+    <use href="#arm" xlink:href="#arm" transform="rotate(180)"/>
+    <use href="#arm" xlink:href="#arm" transform="rotate(240)"/>
+    <use href="#arm" xlink:href="#arm" transform="rotate(300)"/>
+    <polygon points="0,-13 11.3,-6.5 11.3,6.5 0,13 -11.3,6.5 -11.3,-6.5" fill="#e6f7ff"/>
+  </g>
+</svg>
+    </span>
+    <h1 class="brand__name">Modernika</h1>
+    <span class="brand__meta">libadwaita arayüz kiti</span>
+  </div>
+  <div class="topbar__actions">
+    <button type="button" class="btn btn--flat btn--pill theme-btn" id="themeToggle" aria-pressed="false" aria-label="Koyu temaya geç">
+      <span class="theme-btn__icon" aria-hidden="true"><i data-lucide="moon"></i><i data-lucide="sun"></i></span>
+      <span class="lbl-light">Koyu</span><span class="lbl-dark">Açık</span>
+    </button>
+  </div>
+</header>
+
+<main class="page" id="icerik">
+
+  <nav class="toc" aria-label="Bölümler">
+    <a href="#renkler"><b>01</b> Renkler</a>
+    <a href="#tipografi"><b>02</b> Tipografi</a>
+    <a href="#semboller"><b>03</b> Semboller</a>
+    <a href="#dugmeler"><b>04</b> Düğmeler</a>
+    <a href="#girisler"><b>05</b> Girişler</a>
+    <a href="#secim"><b>06</b> Seçim</a>
+    <a href="#kaydirici"><b>07</b> Kaydırıcı</a>
+    <a href="#sekmeler"><b>08</b> Sekmeler</a>
+    <a href="#listeler"><b>09</b> Listeler</a>
+    <a href="#menuler"><b>10</b> Menüler</a>
+    <a href="#bildirimler"><b>11</b> Bildirimler</a>
+    <a href="#diyaloglar"><b>12</b> Diyaloglar</a>
+    <a href="#tablo"><b>13</b> Tablo</a>
+    <a href="#rozetler"><b>14</b> Rozetler</a>
+    <a href="#durum"><b>15</b> Durum</a>
+  </nav>
+
+  <!-- 01 · RENKLER -->
+  <section class="section" id="renkler">
+    <div class="section-header"><span class="section-num">01</span><h2 class="section-title">Renkler</h2></div>
+    <p class="section-desc">GNOME paleti ve libadwaita yüzey belirteçleri. Vurgu rengi seçildiğinde tüm kit anında uyum sağlar.</p>
+
+    <p class="sub">Vurgu rengi</p>
+    <div class="accents" role="group" aria-label="Vurgu rengi">
+      <button type="button" class="accent-swatch" style="--sw:#3584e4" data-accent-pick="blue" aria-pressed="true" aria-label="Mavi" title="Mavi"><i data-lucide="check"></i></button>
+      <button type="button" class="accent-swatch" style="--sw:#2190a4" data-accent-pick="teal" aria-pressed="false" aria-label="Deniz mavisi" title="Deniz mavisi"><i data-lucide="check"></i></button>
+      <button type="button" class="accent-swatch" style="--sw:#3a944a" data-accent-pick="green" aria-pressed="false" aria-label="Yeşil" title="Yeşil"><i data-lucide="check"></i></button>
+      <button type="button" class="accent-swatch" style="--sw:#c88800" data-accent-pick="yellow" aria-pressed="false" aria-label="Sarı" title="Sarı"><i data-lucide="check"></i></button>
+      <button type="button" class="accent-swatch" style="--sw:#ed5b00" data-accent-pick="orange" aria-pressed="false" aria-label="Turuncu" title="Turuncu"><i data-lucide="check"></i></button>
+      <button type="button" class="accent-swatch" style="--sw:#e62d42" data-accent-pick="red" aria-pressed="false" aria-label="Kırmızı" title="Kırmızı"><i data-lucide="check"></i></button>
+      <button type="button" class="accent-swatch" style="--sw:#d56199" data-accent-pick="pink" aria-pressed="false" aria-label="Pembe" title="Pembe"><i data-lucide="check"></i></button>
+      <button type="button" class="accent-swatch" style="--sw:#9141ac" data-accent-pick="purple" aria-pressed="false" aria-label="Mor" title="Mor"><i data-lucide="check"></i></button>
+      <button type="button" class="accent-swatch" style="--sw:#6f8396" data-accent-pick="slate" aria-pressed="false" aria-label="Füme" title="Füme"><i data-lucide="check"></i></button>
+    </div>
+
+    <p class="sub">Belirteçler</p>
+    <div class="swatches">
+      <div class="token"><div class="token__chip" style="--c:var(--accent)"></div><span class="token__name">--accent</span><span class="token__use">Vurgu rengi</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--window)"></div><span class="token__name">--window</span><span class="token__use">Pencere zemini</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--view)"></div><span class="token__name">--view</span><span class="token__use">İçerik yüzeyi</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--headerbar)"></div><span class="token__name">--headerbar</span><span class="token__use">Başlık çubuğu</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--sidebar)"></div><span class="token__name">--sidebar</span><span class="token__use">Kenar çubuğu</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--card)"></div><span class="token__name">--card</span><span class="token__use">Liste ve kart</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--popover)"></div><span class="token__name">--popover</span><span class="token__use">Menü katmanı</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--field)"></div><span class="token__name">--field</span><span class="token__use">Girdi alanı</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--blue)"></div><span class="token__name">--blue</span><span class="token__use">#3584e4</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--green)"></div><span class="token__name">--green</span><span class="token__use">#2ec27e</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--yellow)"></div><span class="token__name">--yellow</span><span class="token__use">#e5a50a</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--orange)"></div><span class="token__name">--orange</span><span class="token__use">#ff7800</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--red)"></div><span class="token__name">--red</span><span class="token__use">#e01b24</span></div>
+      <div class="token"><div class="token__chip" style="--c:var(--purple)"></div><span class="token__name">--purple</span><span class="token__use">#9141ac</span></div>
+    </div>
+  </section>
+
+  <!-- 02 · TİPOGRAFİ -->
+  <section class="section" id="tipografi">
+    <div class="section-header"><span class="section-num">02</span><h2 class="section-title">Tipografi</h2></div>
+    <p class="section-desc">Arayüz Cantarell, veri ve kod JetBrains Mono. Ölçek libadwaita başlık düzeylerini izler.</p>
+    <div>
+      <div class="type-row"><span class="type-row__label">Başlık 1 <span class="type-row__spec">28 / 700</span></span><span style="font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.02em">Sakin arayüz, net kararlar</span></div>
+      <div class="type-row"><span class="type-row__label">Başlık 2 <span class="type-row__spec">22 / 700</span></span><span style="font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.01em">Ayarlar ve tercihler</span></div>
+      <div class="type-row"><span class="type-row__label">Başlık 3 <span class="type-row__spec">17 / 700</span></span><span style="font-size:17px;font-weight:700;line-height:1.25">Bildirimleri yönet</span></div>
+      <div class="type-row"><span class="type-row__label">Gövde <span class="type-row__spec">14.5 / 400</span></span><span>Her öğe tek bir iş yapar; süs değil, işlev taşır. Boşluk ve hizalama hiyerarşiyi kurar.</span></div>
+      <div class="type-row"><span class="type-row__label">Satır başlığı <span class="type-row__spec">14 / 700</span></span><span style="font-size:14px;font-weight:700">Otomatik yedekleme</span></div>
+      <div class="type-row"><span class="type-row__label">İkincil <span class="type-row__spec">12.5 / 400 dim</span></span><span style="font-size:12.5px;color:var(--dim)">Son yedekleme 12 dakika önce tamamlandı.</span></div>
+      <div class="type-row"><span class="type-row__label">Mono <span class="type-row__spec">12.5 / 500</span></span><span class="mono">adw_preferences_group_add()</span></div>
+      <div class="type-row"><span class="type-row__label">Bağlantı <span class="type-row__spec">14 / 700 accent</span></span><span><a href="#diyaloglar" style="font-weight:700;text-decoration:none">Diyaloglara git</a></span></div>
+    </div>
+  </section>
+
+  <!-- 03 · SEMBOLLER -->
+  <section class="section" id="semboller">
+    <div class="section-header"><span class="section-num">03</span><h2 class="section-title">Semboller</h2></div>
+    <p class="section-desc">Lucide simgeleri 1.9–2.2 incelikte çizgi ağırlığıyla kullanılır; düğmelerde 16, satırlarda 18 piksel.</p>
+    <div class="icon-grid">
+      <span class="icon-cell"><i data-lucide="house"></i><span>house</span></span>
+      <span class="icon-cell"><i data-lucide="search"></i><span>search</span></span>
+      <span class="icon-cell"><i data-lucide="bell"></i><span>bell</span></span>
+      <span class="icon-cell"><i data-lucide="settings"></i><span>settings</span></span>
+      <span class="icon-cell"><i data-lucide="user"></i><span>user</span></span>
+      <span class="icon-cell"><i data-lucide="folder"></i><span>folder</span></span>
+      <span class="icon-cell"><i data-lucide="file-text"></i><span>file-text</span></span>
+      <span class="icon-cell"><i data-lucide="star"></i><span>star</span></span>
+      <span class="icon-cell"><i data-lucide="heart"></i><span>heart</span></span>
+      <span class="icon-cell"><i data-lucide="trash-2"></i><span>trash-2</span></span>
+      <span class="icon-cell"><i data-lucide="download"></i><span>download</span></span>
+      <span class="icon-cell"><i data-lucide="upload"></i><span>upload</span></span>
+      <span class="icon-cell"><i data-lucide="share-2"></i><span>share-2</span></span>
+      <span class="icon-cell"><i data-lucide="copy"></i><span>copy</span></span>
+      <span class="icon-cell"><i data-lucide="check"></i><span>check</span></span>
+      <span class="icon-cell"><i data-lucide="x"></i><span>x</span></span>
+      <span class="icon-cell"><i data-lucide="plus"></i><span>plus</span></span>
+      <span class="icon-cell"><i data-lucide="minus"></i><span>minus</span></span>
+      <span class="icon-cell"><i data-lucide="chevron-down"></i><span>chevron-down</span></span>
+      <span class="icon-cell"><i data-lucide="chevron-right"></i><span>chevron-right</span></span>
+      <span class="icon-cell"><i data-lucide="ellipsis"></i><span>ellipsis</span></span>
+      <span class="icon-cell"><i data-lucide="panel-left"></i><span>panel-left</span></span>
+      <span class="icon-cell"><i data-lucide="sun"></i><span>sun</span></span>
+      <span class="icon-cell"><i data-lucide="moon"></i><span>moon</span></span>
+      <span class="icon-cell"><i data-lucide="cloud"></i><span>cloud</span></span>
+      <span class="icon-cell"><i data-lucide="lock"></i><span>lock</span></span>
+      <span class="icon-cell"><i data-lucide="wifi"></i><span>wifi</span></span>
+      <span class="icon-cell"><i data-lucide="printer"></i><span>printer</span></span>
+      <span class="icon-cell"><i data-lucide="calendar"></i><span>calendar</span></span>
+      <span class="icon-cell"><i data-lucide="clock"></i><span>clock</span></span>
+      <span class="icon-cell"><i data-lucide="filter"></i><span>filter</span></span>
+      <span class="icon-cell"><i data-lucide="refresh-cw"></i><span>refresh-cw</span></span>
+      <span class="icon-cell"><i data-lucide="external-link"></i><span>external-link</span></span>
+      <span class="icon-cell"><i data-lucide="terminal"></i><span>terminal</span></span>
+      <span class="icon-cell"><i data-lucide="info"></i><span>info</span></span>
+    </div>
+  </section>
+
+  <!-- 04 · DÜĞMELER -->
+  <section class="section" id="dugmeler">
+    <div class="section-header"><span class="section-num">04</span><h2 class="section-title">Düğmeler</h2></div>
+    <p class="section-desc">Önerilen eylem vurgu rengini alır; yıkıcı eylem kırmızıdır. Yükleme ve başarı durumları düğmenin kendi içinde yaşar.</p>
+
+    <p class="sub">Türler</p>
+    <div class="row">
+      <button type="button" class="btn">Sıradan</button>
+      <button type="button" class="btn btn--suggested"><span class="btn__pre"><i data-lucide="check"></i></span>Önerilen</button>
+      <button type="button" class="btn btn--destructive"><span class="btn__pre"><i data-lucide="trash-2"></i></span>Sil</button>
+      <button type="button" class="btn btn--flat">Düz</button>
+      <button type="button" class="btn btn--accent">Vurgulu düz</button>
+      <button type="button" class="btn" disabled>Devre dışı</button>
+    </div>
+
+    <p class="sub">Biçim ve boyut</p>
+    <div class="row">
+      <button type="button" class="btn btn--suggested btn--pill"><span class="btn__pre"><i data-lucide="plus"></i></span>Yeni proje</button>
+      <button type="button" class="btn btn--flat btn--circular" aria-label="Yenile"><i data-lucide="refresh-cw"></i></button>
+      <button type="button" class="btn btn--circular" aria-label="Bildirimler"><i data-lucide="bell"></i></button>
+      <button type="button" class="btn btn--flat btn--icon" aria-label="Daha fazla"><i data-lucide="ellipsis"></i></button>
+      <button type="button" class="btn btn--sm"><span class="btn__pre"><i data-lucide="download"></i></span>Küçük</button>
+      <button type="button" class="btn btn--lg btn--suggested">Büyük düğme</button>
+    </div>
+
+    <p class="sub">Gruplu ve geçişli</p>
+    <div class="row">
+      <div class="btn-group" role="group" aria-label="Aralık" data-btn-group>
+        <button type="button" class="btn btn--toggle" aria-pressed="true">Gün</button>
+        <button type="button" class="btn btn--toggle" aria-pressed="false">Hafta</button>
+        <button type="button" class="btn btn--toggle" aria-pressed="false">Ay</button>
+      </div>
+      <button type="button" class="btn btn--toggle" id="toggleBtn" aria-pressed="false"><span class="btn__pre"><i data-lucide="bookmark"></i></span><span class="btn__label">Takip et</span></button>
+    </div>
+
+    <p class="sub">Durumlar</p>
+    <div class="row">
+      <button type="button" class="btn btn--suggested" id="saveBtn">
+        <span class="btn__pre"><i data-lucide="save"></i></span>
+        <span class="spinner btn__spin" aria-hidden="true"></span>
+        <span class="btn__ok"><i data-lucide="check"></i></span>
+        <span class="btn__label">Kaydet</span>
+      </button>
+      <span class="hint">Kaydet düğmesi yükleme ve başarı durumunu gösterir.</span>
+    </div>
+  </section>
+
+  <!-- 05 · GİRİŞLER -->
+  <section class="section" id="girisler">
+    <div class="section-header"><span class="section-num">05</span><h2 class="section-title">Girişler</h2></div>
+    <p class="section-desc">Alanlar odak halkasını kapsayıcı üzerinden alır. Doğrulama, parola görünürlüğü, arama temizleme ve sayaç canlıdır.</p>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field__label" for="nameInput">Ad soyad</label>
+        <div class="entry">
+          <i data-lucide="user"></i>
+          <input class="entry__input" id="nameInput" type="text" placeholder="Ada Lovelace" autocomplete="name">
+        </div>
+        <p class="field__msg">Simgeli sıradan giriş alanı.</p>
+      </div>
+
+      <div class="field" id="emailField">
+        <label class="field__label" for="emailInput">E-posta</label>
+        <div class="entry">
+          <i data-lucide="mail"></i>
+          <input class="entry__input" id="emailInput" type="email" placeholder="ada@stüdyo.com" aria-describedby="emailMsg" autocomplete="email">
+        </div>
+        <p class="field__msg" id="emailMsg" data-idle="Adres, alandan çıkınca denetlenir.">Adres, alandan çıkınca denetlenir.</p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="pwInput">Parola</label>
+        <div class="entry" id="pwEntry">
+          <i data-lucide="lock"></i>
+          <input class="entry__input" id="pwInput" type="password" placeholder="En az 8 karakter" autocomplete="new-password">
+          <button type="button" class="entry__btn" id="pwToggle" aria-pressed="false" aria-label="Parolayı göster">
+            <span class="eye-on"><i data-lucide="eye"></i></span>
+            <span class="eye-off"><i data-lucide="eye-off"></i></span>
+          </button>
+        </div>
+        <p class="field__msg">Göz düğmesi parolayı açar ya da gizler.</p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="searchInput">Arama</label>
+        <div class="entry entry--pill" id="searchEntry">
+          <i data-lucide="search"></i>
+          <input class="entry__input" id="searchInput" type="search" placeholder="Notlarda ara…" autocomplete="off">
+          <button type="button" class="entry__btn entry__clear" id="searchClear" aria-label="Aramayı temizle"><i data-lucide="x"></i></button>
+        </div>
+        <p class="field__msg">Yazınca temizleme düğmesi görünür.</p>
+      </div>
+
+      <div class="field" style="grid-column:1 / -1">
+        <label class="field__label" for="bioInput">Kısa not</label>
+        <div class="entry entry--area">
+          <textarea class="entry__input" id="bioInput" maxlength="120" rows="3" placeholder="Bu alan hakkında kısaca…"></textarea>
+        </div>
+        <div class="row" style="justify-content:space-between;gap:12px">
+          <span class="hint">En fazla 120 karakter.</span>
+          <span class="counter" id="bioCount" aria-live="polite">0 / 120</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · SEÇİM -->
+  <section class="section" id="secim">
+    <div class="section-header"><span class="section-num">06</span><h2 class="section-title">Seçim</h2></div>
+    <p class="section-desc">Onay kutuları, radyo düğmeleri ve anahtarlar tercih satırları içinde yaşar. Açılır seçimler özel listelerdir; klavyeyle tam kullanılır.</p>
+
+    <div class="grid-2">
+      <div>
+        <p class="sub">Onay kutuları</p>
+        <div class="boxed-list" id="checkGroup">
+          <button type="button" class="adw-row adw-row--button checkrow" id="checkAll" role="checkbox" aria-checked="mixed">
+            <span class="adw-row__text"><span class="adw-row__title">Tümünü seç</span><span class="adw-row__sub" id="checkStatus" aria-live="polite">2 / 3 seçili</span></span>
+            <span class="check-box" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="adw-row adw-row--button checkrow" role="checkbox" aria-checked="true" data-check-item>
+            <span class="adw-row__text"><span class="adw-row__title">Haftalık özet</span><span class="adw-row__sub">Her pazartesi e-posta ile</span></span>
+            <span class="check-box" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="adw-row adw-row--button checkrow" role="checkbox" aria-checked="true" data-check-item>
+            <span class="adw-row__text"><span class="adw-row__title">Bakım bildirimleri</span><span class="adw-row__sub">Planlı kesintilerden önce</span></span>
+            <span class="check-box" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="adw-row adw-row--button checkrow" role="checkbox" aria-checked="false" data-check-item>
+            <span class="adw-row__text"><span class="adw-row__title">Ürün güncellemeleri</span><span class="adw-row__sub">Ayda en fazla iki kez</span></span>
+            <span class="check-box" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <p class="sub">Radyo düğmeleri</p>
+        <div class="boxed-list" role="radiogroup" aria-label="Bildirim sıklığı" data-radio-group>
+          <button type="button" class="adw-row adw-row--button checkrow" role="radio" aria-checked="true" tabindex="0">
+            <span class="adw-row__text"><span class="adw-row__title">Anında</span><span class="adw-row__sub">Her olayda bildir</span></span>
+            <span class="radio-box" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="adw-row adw-row--button checkrow" role="radio" aria-checked="false" tabindex="-1">
+            <span class="adw-row__text"><span class="adw-row__title">Günlük özet</span><span class="adw-row__sub">Her akşam 18.00</span></span>
+            <span class="radio-box" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="adw-row adw-row--button checkrow" role="radio" aria-checked="false" tabindex="-1">
+            <span class="adw-row__text"><span class="adw-row__title">Haftalık özet</span><span class="adw-row__sub">Cuma sabahı</span></span>
+            <span class="radio-box" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub">Anahtarlar</p>
+    <div class="boxed-list" style="max-width:620px">
+      <div class="adw-row">
+        <span class="adw-row__text"><span class="adw-row__title" id="sw1-label">Otomatik yedekleme</span><span class="adw-row__sub">Her saat başı sessizce çalışır</span></span>
+        <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="sw1-label" data-switch></button>
+      </div>
+      <div class="adw-row">
+        <span class="adw-row__text"><span class="adw-row__title" id="sw2-label">Bildirim sesleri</span><span class="adw-row__sub">Sohbet ve uyarı sesleri</span></span>
+        <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="sw2-label" data-switch></button>
+      </div>
+      <div class="adw-row">
+        <span class="adw-row__text"><span class="adw-row__title" id="sw3-label">Kullanım verilerini paylaş</span><span class="adw-row__sub">Adsız çökme raporları</span></span>
+        <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="sw3-label" data-switch></button>
+      </div>
+    </div>
+    <p class="status-line" id="switchStatus" aria-live="polite" style="margin-top:8px">2 / 3 açık</p>
+
+    <p class="sub">Açılır seçim</p>
+    <div class="row">
+      <div class="dropdown" id="langDropdown">
+        <button type="button" class="dropdown__trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu">
+          <span class="dropdown__value">Türkçe</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="popover dropdown__menu" id="langMenu" role="listbox" aria-label="Dil" hidden>
+          <button type="button" class="option" role="option" aria-selected="true" data-value="tr"><i data-lucide="check"></i>Türkçe</button>
+          <button type="button" class="option" role="option" aria-selected="false" data-value="en"><i data-lucide="check"></i>English</button>
+          <button type="button" class="option" role="option" aria-selected="false" data-value="de"><i data-lucide="check"></i>Deutsch</button>
+          <button type="button" class="option" role="option" aria-selected="false" data-value="fr"><i data-lucide="check"></i>Français</button>
+        </div>
+      </div>
+
+      <div class="dropdown" id="densityDropdown">
+        <button type="button" class="dropdown__trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="densityMenu">
+          <span class="dropdown__value">Rahat</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="popover dropdown__menu" id="densityMenu" role="listbox" aria-label="Yerleşim" hidden>
+          <button type="button" class="option" role="option" aria-selected="false" data-value="compact"><i data-lucide="check"></i>Sıkı</button>
+          <button type="button" class="option" role="option" aria-selected="true" data-value="cozy"><i data-lucide="check"></i>Rahat</button>
+          <button type="button" class="option" role="option" aria-selected="false" data-value="wide"><i data-lucide="check"></i>Geniş</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:8px">Ok tuşları, Enter, Esc ve dışarı tıklama desteklenir.</p>
+  </section>
+
+  <!-- 07 · KAYDIRICI VE İLERLEME -->
+  <section class="section" id="kaydirici">
+    <div class="section-header"><span class="section-num">07</span><h2 class="section-title">Kaydırıcı ve İlerleme</h2></div>
+    <p class="section-desc">Kaydırıcılar sürüklenebilir ve klavyeyle ayarlanabilir. İlerleme, seviye çubuğu ve dönen yükleyiciler libadwaita ölçülerini kullanır.</p>
+
+    <p class="sub">Kaydırıcılar</p>
+    <div class="boxed-list" style="max-width:620px">
+      <div class="adw-row">
+        <span class="slider-row" style="width:100%">
+          <i data-lucide="volume-2"></i>
+          <div class="slider" id="volSlider" role="slider" tabindex="0" aria-label="Ses düzeyi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--p:60">
+            <div class="slider__track"><div class="slider__fill"></div><div class="slider__thumb"></div></div>
+          </div>
+          <span class="slider__value" id="volValue">%60</span>
+        </span>
+      </div>
+      <div class="adw-row">
+        <span class="slider-row" style="width:100%">
+          <i data-lucide="sun"></i>
+          <div class="slider" id="brightSlider" role="slider" tabindex="0" aria-label="Parlaklık" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="--p:40">
+            <div class="slider__track"><div class="slider__fill"></div><div class="slider__thumb"></div></div>
+          </div>
+          <span class="slider__value" id="brightValue">%40</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px">
+      <div>
+        <p class="sub">İlerleme çubuğu</p>
+        <div class="stack" style="max-width:360px">
+          <div class="progress" id="progressBar" role="progressbar" aria-label="Yükleme ilerlemesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress__fill" id="progressFill"></div>
+          </div>
+          <div class="progress progress--indeterminate" role="progressbar" aria-label="Süresi belirsiz işlem">
+            <div class="progress__fill"></div>
+          </div>
+          <div class="row" style="justify-content:space-between">
+            <span class="hint" id="progressLabel" aria-live="polite">Hazır — %0</span>
+            <button type="button" class="btn btn--sm btn--pill" id="progressStart"><span class="btn__pre"><i data-lucide="play"></i></span><span class="btn__label">Yüklemeyi başlat</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="sub">Seviye çubuğu</p>
+        <div class="row" style="max-width:360px;gap:10px">
+          <button type="button" class="btn btn--flat btn--circular btn--sm" id="levelDown" aria-label="Seviyeyi azalt"><i data-lucide="minus"></i></button>
+          <div class="level-bar" id="levelBar" role="meter" aria-label="Seviye" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+            <span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span><span></span><span></span><span></span>
+          </div>
+          <button type="button" class="btn btn--flat btn--circular btn--sm" id="levelUp" aria-label="Seviyeyi artır"><i data-lucide="plus"></i></button>
+          <span class="slider__value" id="levelValue">60</span>
+        </div>
+        <p class="hint" style="margin-top:8px">On kademeli kesikli seviye göstergesi.</p>
+      </div>
+    </div>
+
+    <p class="sub">Dönen yükleyiciler</p>
+    <div class="spin-row">
+      <span class="spinner" role="status" aria-label="Küçük yükleyici"></span>
+      <span class="spinner spinner--lg spinner--accent" role="status" aria-label="Büyük yükleyici"></span>
+      <span class="spinner spinner--xl" role="status" aria-label="Çok büyük yükleyici"></span>
+      <button type="button" class="btn btn--suggested" disabled><span class="spinner" style="border-width:2px"></span>Yükleniyor…</button>
+      <span class="hint">16 / 26 / 40 piksel</span>
+    </div>
+  </section>
+
+  <!-- 08 · SEKMELER -->
+  <section class="section" id="sekmeler">
+    <div class="section-header"><span class="section-num">08</span><h2 class="section-title">Sekmeler</h2></div>
+    <p class="section-desc">Libadwaita görünüm değiştirici: kayan gösterge, eşit sekme genişlikleri ve ok tuşlarıyla gezinme.</p>
+
+    <div class="view-switcher" id="viewSwitcher" role="tablist" aria-label="Çalışma alanı görünümü">
+      <span class="view-switcher__indicator" aria-hidden="true"></span>
+      <button type="button" class="vs-tab" role="tab" id="vsTab1" aria-selected="true" aria-controls="vsPanel1" tabindex="0">Genel</button>
+      <button type="button" class="vs-tab" role="tab" id="vsTab2" aria-selected="false" aria-controls="vsPanel2" tabindex="-1">Etkinlik</button>
+      <button type="button" class="vs-tab" role="tab" id="vsTab3" aria-selected="false" aria-controls="vsPanel3" tabindex="-1">Depolama</button>
+    </div>
+
+    <div class="vs-panel" role="tabpanel" id="vsPanel1" aria-labelledby="vsTab1" tabindex="0">
+      <div class="boxed-list" style="max-width:560px">
+        <div class="adw-row">
+          <span class="adw-row__lead"><i data-lucide="folder"></i></span>
+          <span class="adw-row__text"><span class="adw-row__title">Projeler</span><span class="adw-row__sub">Etkin çalışma alanları</span></span>
+          <span class="adw-row__suffix">12</span>
+        </div>
+        <div class="adw-row">
+          <span class="adw-row__lead"><i data-lucide="file-text"></i></span>
+          <span class="adw-row__text"><span class="adw-row__title">Notlar</span><span class="adw-row__sub">Bu ay düzenlenenler</span></span>
+          <span class="adw-row__suffix">148</span>
+        </div>
+        <div class="adw-row">
+          <span class="adw-row__lead"><i data-lucide="users"></i></span>
+          <span class="adw-row__text"><span class="adw-row__title">Ekip üyeleri</span><span class="adw-row__sub">Üçü çevrimiçi</span></span>
+          <span class="adw-row__suffix">6</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vs-panel" role="tabpanel" id="vsPanel2" aria-labelledby="vsTab2" tabindex="0" hidden>
+      <div class="boxed-list" style="max-width:560px">
+        <div class="adw-row">
+          <span class="adw-row__lead"><i data-lucide="file-pen-line"></i></span>
+          <span class="adw-row__text"><span class="adw-row__title">Ada brief'i güncelledi</span><span class="adw-row__sub">Yeni klasör · 5 dakika önce</span></span>
+        </div>
+        <div class="adw-row">
+          <span class="adw-row__lead"><i data-lucide="user-plus"></i></span>
+          <span class="adw-row__text"><span class="adw-row__title">Kerem seni ekibe ekledi</span><span class="adw-row__sub">Tasarım ekibi · 1 saat önce</span></span>
+        </div>
+        <div class="adw-row">
+          <span class="adw-row__lead"><i data-lucide="cloud"></i></span>
+          <span class="adw-row__text"><span class="adw-row__title">Yedekleme tamamlandı</span><span class="adw-row__sub">Otomatik yedek · dün</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vs-panel" role="tabpanel" id="vsPanel3" aria-labelledby="vsTab3" tabindex="0" hidden>
+      <div class="stack" style="max-width:480px">
+        <div class="row" style="justify-content:space-between"><span class="adw-row__title">Depolama</span><span class="mono muted">3,2 GB / 10 GB</span></div>
+        <div class="progress" role="progressbar" aria-label="Depolama kullanımı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32"><div class="progress__fill" style="width:32%"></div></div>
+        <p class="hint">Belgeler 1,9 GB, görseller 1,1 GB, diğer 0,2 GB.</p>
+        <div class="row" style="margin-top:6px">
+          <button type="button" class="btn btn--suggested btn--pill btn--sm" data-toast-title="Plan yükseltildi" data-toast-msg="Depolama alanı 100 GB'a çıkarıldı." data-toast-tone="success">Planı yükselt</button>
+          <button type="button" class="btn btn--flat btn--pill btn--sm" data-toast-title="Çöp kutusu boşaltıldı" data-toast-msg="0,4 GB alan geri kazanıldı." data-toast-tone="info">Çöp kutusunu boşalt</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · LİSTELER -->
+  <section class="section" id="listeler">
+    <div class="section-header"><span class="section-num">09</span><h2 class="section-title">Listeler</h2></div>
+    <p class="section-desc">Kutulu listeler libadwaita tercih gruplarının temelidir: eylem satırları, gezinme satırları ve açılır satırlar.</p>
+
+    <p class="sub">Gezinme satırları</p>
+    <div class="boxed-list" style="max-width:620px">
+      <button type="button" class="adw-row adw-row--button" data-toast-title="Hesap ve senkronizasyon" data-toast-msg="Hesap ayarları açıldı." data-toast-tone="info">
+        <span class="adw-row__lead"><i data-lucide="user"></i></span>
+        <span class="adw-row__text"><span class="adw-row__title">Hesap ve senkronizasyon</span><span class="adw-row__sub">ada@stüdyo.com</span></span>
+        <span class="adw-row__suffix"><i data-lucide="chevron-right" class="adw-row__chev"></i></span>
+      </button>
+      <button type="button" class="adw-row adw-row--button" data-toast-title="Görünüm" data-toast-msg="Tema, vurgu rengi ve yazı tipi ayarları." data-toast-tone="info">
+        <span class="adw-row__lead"><i data-lucide="palette"></i></span>
+        <span class="adw-row__text"><span class="adw-row__title">Görünüm</span><span class="adw-row__sub">Tema, vurgu rengi ve yazı tipi</span></span>
+        <span class="adw-row__suffix"><i data-lucide="chevron-right" class="adw-row__chev"></i></span>
+      </button>
+      <button type="button" class="adw-row adw-row--button" data-toast-title="Klavye kısayolları" data-toast-msg="Ok tuşları, Enter ve Esc ile tüm bileşenler kullanılabilir." data-toast-tone="info">
+        <span class="adw-row__lead"><i data-lucide="keyboard"></i></span>
+        <span class="adw-row__text"><span class="adw-row__title">Klavye kısayolları</span><span class="adw-row__sub">Ok tuşları, Enter ve Esc ile gezinme</span></span>
+        <span class="adw-row__suffix"><i data-lucide="chevron-right" class="adw-row__chev"></i></span>
+      </button>
+    </div>
+
+    <p class="sub">Açılır satırlar</p>
+    <div class="boxed-list" style="max-width:620px" id="expanderList">
+      <div class="expander">
+        <button type="button" class="adw-row adw-row--button expander__trigger" aria-expanded="false" aria-controls="expPanel1">
+          <span class="adw-row__lead"><i data-lucide="shield"></i></span>
+          <span class="adw-row__text"><span class="adw-row__title">Gizlilik</span><span class="adw-row__sub">Verilerin nasıl işlenir?</span></span>
+          <i data-lucide="chevron-down" class="adw-row__chev expander__chev"></i>
+        </button>
+        <div class="expander__panel" id="expPanel1" role="region" aria-label="Gizlilik ayrıntıları" inert>
+          <div class="expander__inner"><p class="expander__body">İçerikler cihazında şifrelenir; sunucuya yalnızca uçtan uca şifreli kopyalar gider. Üçüncü taraf izleme yoktur.</p></div>
+        </div>
+      </div>
+      <div class="expander">
+        <button type="button" class="adw-row adw-row--button expander__trigger" aria-expanded="false" aria-controls="expPanel2">
+          <span class="adw-row__lead"><i data-lucide="hard-drive"></i></span>
+          <span class="adw-row__text"><span class="adw-row__title">Veri saklama</span><span class="adw-row__sub">Silinen öğeler ne kadar tutulur?</span></span>
+          <i data-lucide="chevron-down" class="adw-row__chev expander__chev"></i>
+        </button>
+        <div class="expander__panel" id="expPanel2" role="region" aria-label="Veri saklama ayrıntıları" inert>
+          <div class="expander__inner"><p class="expander__body">Çöp kutusundaki öğeler 30 gün sonra kalıcı olarak silinir. Sürüm geçmişi son 90 günü kapsar.</p></div>
+        </div>
+      </div>
+      <div class="expander">
+        <button type="button" class="adw-row adw-row--button expander__trigger" aria-expanded="false" aria-controls="expPanel3">
+          <span class="adw-row__lead"><i data-lucide="download"></i></span>
+          <span class="adw-row__text"><span class="adw-row__title">Dışa aktarma</span><span class="adw-row__sub">Tüm verilerini indir</span></span>
+          <i data-lucide="chevron-down" class="adw-row__chev expander__chev"></i>
+        </button>
+        <div class="expander__panel" id="expPanel3" role="region" aria-label="Dışa aktarma ayrıntıları" inert>
+          <div class="expander__inner"><p class="expander__body">Dışa aktarma arşivi Markdown ve JSON olarak hazırlanır; hazır olduğunda e-posta ile bağlantı gönderilir.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · MENÜLER VE İPUÇLARI -->
+  <section class="section" id="menuler">
+    <div class="section-header"><span class="section-num">10</span><h2 class="section-title">Menüler ve İpuçları</h2></div>
+    <p class="section-desc">Açılır menü ekran sınırlarına göre konumlanır; ok tuşları, Home/End, Enter ve Esc ile kullanılır. İpuçları gecikmeyle belirir.</p>
+
+    <p class="sub">Açılır menü</p>
+    <div class="dropdown" id="actionMenuWrap" style="min-width:0">
+      <button type="button" class="btn" id="actionMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="actionMenu">
+        <span class="btn__pre"><i data-lucide="ellipsis"></i></span>İşlemler<i data-lucide="chevron-down"></i>
+      </button>
+      <div class="popover menu" id="actionMenu" role="menu" aria-labelledby="actionMenuBtn" hidden>
+        <button type="button" class="menu__item" role="menuitem" data-toast-title="Yeni proje" data-toast-msg="Boş bir proje oluşturuldu." data-toast-tone="success"><i data-lucide="plus"></i>Yeni proje</button>
+        <button type="button" class="menu__item" role="menuitem" data-toast-title="Bağlantı kopyalandı" data-toast-msg="Proje bağlantısı panoya eklendi." data-toast-tone="success"><i data-lucide="link"></i>Bağlantıyı kopyala</button>
+        <button type="button" class="menu__item" role="menuitem" data-toast-title="Paylaşım" data-toast-msg="Paylaşım ayarları açıldı." data-toast-tone="info"><i data-lucide="share-2"></i>Paylaş…</button>
+        <div class="menu__sep" role="separator"></div>
+        <button type="button" class="menu__item" role="menuitem" data-toast-title="Arşivlendi" data-toast-msg="Proje arşive taşındı." data-toast-tone="info"><i data-lucide="archive"></i>Arşivle</button>
+        <button type="button" class="menu__item" role="menuitem" data-toast-title="Dışa aktarıldı" data-toast-msg="Proje arşivi indiriliyor." data-toast-tone="info"><i data-lucide="download"></i>Dışa aktar</button>
+        <div class="menu__sep" role="separator"></div>
+        <button type="button" class="menu__item menu__item--destructive" role="menuitem" data-toast-title="Silme isteği" data-toast-msg="Silme işlemi diyalogda onay ister." data-toast-tone="error"><i data-lucide="trash-2"></i>Sil</button>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:8px">Bir menü öğesi seçildiğinde menü kapanır ve odak tetikleyiciye döner.</p>
+
+    <p class="sub">İpuçları</p>
+    <div class="row">
+      <button type="button" class="btn btn--flat btn--circular" data-tip="Yenile" aria-label="Yenile"><i data-lucide="refresh-cw"></i></button>
+      <button type="button" class="btn btn--flat btn--circular" data-tip="İndir" aria-label="İndir"><i data-lucide="download"></i></button>
+      <button type="button" class="btn btn--flat btn--circular" data-tip="Bağlantıyı kopyala" aria-label="Bağlantıyı kopyala"><i data-lucide="link"></i></button>
+      <button type="button" class="btn btn--flat btn--circular" data-tip="Ayarlar" aria-label="Ayarlar"><i data-lucide="settings"></i></button>
+      <button type="button" class="btn btn--flat btn--circular" data-tip="Çöp kutusuna taşı" aria-label="Çöp kutusuna taşı"><i data-lucide="trash-2"></i></button>
+    </div>
+  </section>
+
+  <!-- 11 · BİLDİRİMLER -->
+  <section class="section" id="bildirimler">
+    <div class="section-header"><span class="section-num">11</span><h2 class="section-title">Bildirimler</h2></div>
+    <p class="section-desc">Bildirim çubukları sayfa akışında kalır ve kapatılabilir. Toast bildirimleri ekranın altında birikir ve kendiliğinden kaybolur.</p>
+
+    <p class="sub">Bildirim çubukları</p>
+    <div class="stack-sm" id="bannerList">
+      <div class="banner banner--info" data-banner role="status">
+        <i data-lucide="info"></i>
+        <div class="banner__text"><b>Senkronizasyon açık.</b> Değişiklikler tüm cihazlara anında yansıyor.</div>
+        <button type="button" class="banner__close" data-banner-close aria-label="Senkronizasyon bildirimini kapat"><i data-lucide="x"></i></button>
+      </div>
+      <div class="banner banner--success" data-banner role="status">
+        <i data-lucide="circle-check"></i>
+        <div class="banner__text"><b>Yedekleme tamamlandı.</b> Son yedek 12 dakika önce alındı.</div>
+        <button type="button" class="banner__close" data-banner-close aria-label="Yedekleme bildirimini kapat"><i data-lucide="x"></i></button>
+      </div>
+      <div class="banner banner--warning" data-banner role="status">
+        <i data-lucide="triangle-alert"></i>
+        <div class="banner__text"><b>Depolama alanın %82 dolu.</b> Yer açmak için çöp kutusunu boşaltabilirsin.</div>
+        <button type="button" class="banner__close" data-banner-close aria-label="Depolama uyarısını kapat"><i data-lucide="x"></i></button>
+      </div>
+      <div class="banner banner--error" data-banner role="alert">
+        <i data-lucide="circle-x"></i>
+        <div class="banner__text"><b>Bağlantı kesildi.</b> Çevrimdışı değişiklikler bağlantı gelince eşitlenecek.</div>
+        <button type="button" class="banner__close" data-banner-close aria-label="Bağlantı hatasını kapat"><i data-lucide="x"></i></button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <span class="status-line" id="bannerStatus" aria-live="polite">4 / 4 görünür</span>
+      <button type="button" class="btn btn--sm btn--flat" id="bannerRestore" disabled><span class="btn__pre"><i data-lucide="rotate-ccw"></i></span>Tümünü geri getir</button>
+    </div>
+
+    <p class="sub">Toast bildirimleri</p>
+    <div class="row">
+      <button type="button" class="btn" data-toast-title="Kaydedildi" data-toast-msg="Değişiklikler güvenle saklandı." data-toast-tone="success">Başarı</button>
+      <button type="button" class="btn" data-toast-title="Eşitlendi" data-toast-msg="3 dosya güncellendi." data-toast-tone="info">Bilgi</button>
+      <button type="button" class="btn" data-toast-title="Bağlantı kurulamadı" data-toast-msg="Sunucuya ulaşılamıyor; tekrar dene." data-toast-tone="error">Hata</button>
+      <button type="button" class="btn" data-toast-title="Not silindi" data-toast-msg="“Pazar planı” çöp kutusuna taşındı." data-toast-tone="info" data-toast-undo="Geri al">Geri alınabilir</button>
+    </div>
+    <p class="hint" style="margin-top:8px">Aynı anda en fazla üç toast görünür; her biri 3,8 saniye sonra kapanır.</p>
+  </section>
+
+  <!-- 12 · DİYALOGLAR -->
+  <section class="section" id="diyaloglar">
+    <div class="section-header"><span class="section-num">12</span><h2 class="section-title">Diyaloglar</h2></div>
+    <p class="section-desc">Uyarı ve form diyalogları odağı hapseder, Esc ve arka plan tıklamasıyla kapanır; kapanınca odak açan düğmeye döner.</p>
+    <div class="row">
+      <button type="button" class="btn btn--destructive" id="openDeleteDialog" aria-haspopup="dialog"><span class="btn__pre"><i data-lucide="trash-2"></i></span>Notu sil…</button>
+      <button type="button" class="btn" id="openFolderDialog" aria-haspopup="dialog"><span class="btn__pre"><i data-lucide="folder-plus"></i></span>Yeni klasör…</button>
+    </div>
+    <p class="hint" style="margin-top:9px">Silme diyaloğu yıkıcı eylem içerir; klasör diyaloğu alan doğrulaması gösterir.</p>
+  </section>
+
+  <!-- 13 · TABLO -->
+  <section class="section" id="tablo">
+    <div class="section-header"><span class="section-num">13</span><h2 class="section-title">Tablo</h2></div>
+    <p class="section-desc">Başlıklar sıralanabilir, satırlar seçilebilir. Başlıktaki onay kutusu kısmi seçimi gösterir.</p>
+
+    <div class="table-box">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Proje tablosu">
+        <table class="data-table" id="projectsTable">
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" class="check" id="rowCheckAll" role="checkbox" aria-checked="false" aria-label="Tüm satırları seç"></button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-sort="name">Proje<i data-lucide="chevron-up"></i></button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-sort="status">Durum<i data-lucide="chevron-up"></i></button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-sort="updated">Güncellendi<i data-lucide="chevron-up"></i></button></th>
+              <th scope="col">Boyut</th>
+            </tr>
+          </thead>
+          <tbody id="projectsBody">
+            <tr data-name="Atlas Kit" data-status="Yayında" data-updated="20261218">
+              <td><button type="button" class="check row-check" role="checkbox" aria-checked="false" aria-label="Atlas Kit satırını seç"></button></td>
+              <td><div class="td-main"><span class="td-avatar" aria-hidden="true">AK</span>Atlas Kit</div></td>
+              <td><span class="badge badge--soft">Yayında</span></td>
+              <td class="td-dim">18 Ara 2026</td>
+              <td class="td-dim">4,2 MB</td>
+            </tr>
+            <tr data-name="Sakin Notlar" data-status="Taslak" data-updated="20261221">
+              <td><button type="button" class="check row-check" role="checkbox" aria-checked="false" aria-label="Sakin Notlar satırını seç"></button></td>
+              <td><div class="td-main"><span class="td-avatar" aria-hidden="true">SN</span>Sakin Notlar</div></td>
+              <td><span class="badge">Taslak</span></td>
+              <td class="td-dim">21 Ara 2026</td>
+              <td class="td-dim">1,8 MB</td>
+            </tr>
+            <tr data-name="Kuzey Yıldızı" data-status="İncelemede" data-updated="20261215">
+              <td><button type="button" class="check row-check" role="checkbox" aria-checked="false" aria-label="Kuzey Yıldızı satırını seç"></button></td>
+              <td><div class="td-main"><span class="td-avatar" aria-hidden="true">KY</span>Kuzey Yıldızı</div></td>
+              <td><span class="badge">İncelemede</span></td>
+              <td class="td-dim">15 Ara 2026</td>
+              <td class="td-dim">6,1 MB</td>
+            </tr>
+            <tr data-name="Masa Dergisi" data-status="Yayında" data-updated="20261210">
+              <td><button type="button" class="check row-check" role="checkbox" aria-checked="false" aria-label="Masa Dergisi satırını seç"></button></td>
+              <td><div class="td-main"><span class="td-avatar" aria-hidden="true">MD</span>Masa Dergisi</div></td>
+              <td><span class="badge badge--soft">Yayında</span></td>
+              <td class="td-dim">10 Ara 2026</td>
+              <td class="td-dim">3,4 MB</td>
+            </tr>
+            <tr data-name="Pazar Planı" data-status="Arşiv" data-updated="20261205">
+              <td><button type="button" class="check row-check" role="checkbox" aria-checked="false" aria-label="Pazar Planı satırını seç"></button></td>
+              <td><div class="td-main"><span class="td-avatar" aria-hidden="true">PP</span>Pazar Planı</div></td>
+              <td><span class="badge">Arşiv</span></td>
+              <td class="td-dim">5 Ara 2026</td>
+              <td class="td-dim">0,9 MB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span id="tableStatus" aria-live="polite">0 seçili</span>
+        <button type="button" class="btn btn--sm btn--flat" id="tableClear" disabled><span class="btn__pre"><i data-lucide="x"></i></span>Seçimi temizle</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · ROZETLER, ETİKETLER, AVATARLAR -->
+  <section class="section" id="rozetler">
+    <div class="section-header"><span class="section-num">14</span><h2 class="section-title">Rozetler, Etiketler ve Avatarlar</h2></div>
+    <p class="section-desc">Küçük göstergeler ve kişi temsilleri. Etiketler açılıp kapanabilen geçiş düğmeleridir.</p>
+
+    <div class="grid-2">
+      <div>
+        <p class="sub">Rozetler</p>
+        <div class="row">
+          <span class="badge">4</span>
+          <span class="badge badge--accent">12</span>
+          <span class="badge badge--soft">3 yeni</span>
+          <span class="badge badge--error">1</span>
+          <span class="row" style="gap:6px"><span class="badge-dot"></span><span class="hint">Çevrimiçi</span></span>
+        </div>
+      </div>
+      <div>
+        <p class="sub">Klavye tuşları</p>
+        <div class="row" style="gap:6px">
+          <kbd>↑</kbd><kbd>↓</kbd><span class="hint" style="margin:0 6px">gezinme</span>
+          <kbd>Esc</kbd><span class="hint" style="margin:0 6px">kapat</span>
+          <kbd>Tab</kbd><kbd>Enter</kbd><span class="hint" style="margin:0 6px">seç</span>
+        </div>
+      </div>
+      <div>
+        <p class="sub">Etiketler</p>
+        <div class="row">
+          <button type="button" class="tag" aria-pressed="true" data-tag>Tasarım</button>
+          <button type="button" class="tag" aria-pressed="false" data-tag>Arayüz</button>
+          <button type="button" class="tag" aria-pressed="false" data-tag>GNOME</button>
+          <button type="button" class="tag" aria-pressed="true" data-tag>Libadwaita</button>
+        </div>
+      </div>
+      <div>
+        <p class="sub">Avatarlar</p>
+        <div class="row" style="gap:12px">
+          <span class="avatar avatar--sm avatar--teal" aria-label="Ada">A</span>
+          <span class="avatar avatar--purple" aria-label="Kerem">K</span>
+          <span class="avatar avatar--lg avatar--orange" aria-label="Leyla">L</span>
+          <span class="avatar-stack" aria-label="Ekip: Deniz, Ece, Mert">
+            <span class="avatar avatar--sm avatar--green" title="Deniz">D</span>
+            <span class="avatar avatar--sm avatar--pink" title="Ece">E</span>
+            <span class="avatar avatar--sm avatar--teal" title="Mert">M</span>
+            <span class="avatar avatar--sm" style="--av:var(--btn);color:var(--dim)" title="2 kişi daha">+2</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 · DURUM SAYFALARI -->
+  <section class="section" id="durum">
+    <div class="section-header"><span class="section-num">15</span><h2 class="section-title">Durum Sayfaları</h2></div>
+    <p class="section-desc">Boş ve hata durumları tek bir simge, kısa bir açıklama ve tek bir eylem sunar.</p>
+
+    <div class="grid-2">
+      <div class="status">
+        <div class="status__icon"><i data-lucide="search-x"></i></div>
+        <h3>Sonuç bulunamadı</h3>
+        <p>“tasarım ilkeleri” için hiçbir not eşleşmedi. Filtreleri gevşetmeyi dene.</p>
+        <button type="button" class="btn btn--pill" id="statusClear"><span class="btn__pre"><i data-lucide="rotate-ccw"></i></span>Filtreleri temizle</button>
+      </div>
+
+      <div class="status">
+        <div class="status__icon"><i data-lucide="cloud-off"></i></div>
+        <h3>Sunucuya ulaşılamadı</h3>
+        <p>Bağlantını denetle; istek sıraya alındı ve bağlantı gelince gönderilecek.</p>
+        <button type="button" class="btn btn--suggested btn--pill" id="statusRetry">
+          <span class="btn__pre"><i data-lucide="refresh-cw"></i></span>
+          <span class="spinner btn__spin" aria-hidden="true"></span>
+          <span class="btn__ok"><i data-lucide="check"></i></span>
+          <span class="btn__label">Tekrar dene</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__in">
+    <a href="#icerik">Başa dön ↑</a>
+  </div>
+</footer>
+
+<!-- Diyaloglar -->
+<div class="dialog-backdrop" id="deleteDialog" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="deleteTitle" aria-describedby="deleteBody">
+    <h3 id="deleteTitle" tabindex="-1">Notu sil?</h3>
+    <p id="deleteBody">“Pazar planı” kalıcı olarak silinecek. Bu işlem geri alınamaz.</p>
+    <div class="dialog__actions">
+      <button type="button" class="btn" data-dialog-close>Vazgeç</button>
+      <button type="button" class="btn btn--destructive" id="deleteConfirm">Sil</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="folderDialog" hidden>
+  <div class="dialog dialog--form" role="dialog" aria-modal="true" aria-labelledby="folderTitle">
+    <h3 id="folderTitle">Yeni klasör</h3>
+    <p>Klasöre bir ad ver; dilediğin zaman yeniden adlandırabilirsin.</p>
+    <form id="folderForm" novalidate>
+      <div class="field" id="folderNameField">
+        <label class="field__label" for="folderName">Klasör adı</label>
+        <div class="entry">
+          <i data-lucide="folder"></i>
+          <input class="entry__input" id="folderName" type="text" placeholder="Örn. Saha notları" maxlength="32" autocomplete="off" aria-describedby="folderMsg">
+        </div>
+        <p class="field__msg" id="folderMsg" data-idle="En fazla 32 karakter.">En fazla 32 karakter.</p>
+      </div>
+      <div class="dialog__actions">
+        <button type="button" class="btn" data-dialog-close>Vazgeç</button>
+        <button type="submit" class="btn btn--suggested" id="folderSubmit"><span class="btn__pre"><i data-lucide="folder-plus"></i></span><span class="spinner btn__spin" aria-hidden="true"></span><span class="btn__label">Oluştur</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="false"></div>
+<div class="visually-hidden" id="liveRegion" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></div>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = (sel, scope) => (scope || document).querySelector(sel);
+  const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
+  const rootEl = document.documentElement;
+  const liveRegion = $('#liveRegion');
+
+  function refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    $$('svg.lucide').forEach((svg) => {
+      if (!svg.hasAttribute('aria-hidden') && !svg.hasAttribute('aria-label')) svg.setAttribute('aria-hidden', 'true');
+    });
+  }
+  function announce(message) {
+    if (!liveRegion) return;
+    liveRegion.textContent = '';
+    window.setTimeout(() => { liveRegion.textContent = message; }, 30);
+  }
+  refreshIcons();
+
+  /* ── Tema ve vurgu rengi ── */
+  const themeToggle = $('#themeToggle');
+  const accentButtons = $$('.accent-swatch');
+
+  function paintThemeUi() {
+    const dark = rootEl.dataset.theme === 'dark';
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.setAttribute('aria-label', dark ? 'Açık temaya geç' : 'Koyu temaya geç');
+    }
+    const current = rootEl.dataset.accent || 'blue';
+    accentButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.accentPick === current)));
+  }
+
+  let themeTransitionSeq = 0;
+
+  function playThemeIcon() {
+    if (!themeToggle) return;
+    themeToggle.classList.remove('is-switching');
+    void themeToggle.offsetWidth;
+    themeToggle.classList.add('is-switching');
+  }
+  themeToggle?.addEventListener('animationend', (event) => {
+    if (event.animationName === 'themeIconIn') themeToggle.classList.remove('is-switching');
+  });
+
+  function setTheme(mode) {
+    const apply = () => {
+      rootEl.dataset.theme = mode;
+      try { localStorage.setItem('sade-theme', mode); } catch (e) {}
+      paintThemeUi();
+      playThemeIcon();
+    };
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || typeof document.startViewTransition !== 'function') {
+      apply();
+      return;
+    }
+    const rect = themeToggle ? themeToggle.getBoundingClientRect() : null;
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+    const y = rect ? rect.top + rect.height / 2 : 26;
+    const r = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)));
+    const seq = ++themeTransitionSeq;
+    rootEl.style.setProperty('--theme-vt-x', x + 'px');
+    rootEl.style.setProperty('--theme-vt-y', y + 'px');
+    rootEl.style.setProperty('--theme-vt-r', r + 'px');
+    rootEl.classList.add('theme-vt');
+    const cleanup = () => {
+      if (seq !== themeTransitionSeq) return;
+      rootEl.classList.remove('theme-vt');
+      rootEl.style.removeProperty('--theme-vt-x');
+      rootEl.style.removeProperty('--theme-vt-y');
+      rootEl.style.removeProperty('--theme-vt-r');
+    };
+    try {
+      const transition = document.startViewTransition(apply);
+      transition.finished.then(cleanup, cleanup);
+    } catch (e) {
+      cleanup();
+      apply();
+    }
+  }
+
+  themeToggle?.addEventListener('click', () => setTheme(rootEl.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  accentButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const accent = btn.dataset.accentPick;
+      rootEl.dataset.accent = accent;
+      try { localStorage.setItem('sade-accent', accent); } catch (e) {}
+      paintThemeUi();
+      announce(btn.getAttribute('aria-label') + ' vurgu rengi seçildi.');
+    });
+  });
+  paintThemeUi();
+
+  /* ── Toast bildirimleri ── */
+  const toastHost = $('#toastHost');
+  const TOAST_ICONS = { success: 'circle-check', info: 'info', error: 'circle-x' };
+
+  function showToast(options) {
+    if (!toastHost) return null;
+    const opts = options || {};
+    const tone = opts.tone || 'info';
+    const duration = Number.isFinite(opts.duration) ? opts.duration : 3800;
+    while (toastHost.children.length >= 3) toastHost.firstElementChild.remove();
+
+    const toast = document.createElement('div');
+    toast.className = 'toast toast--' + tone;
+    toast.setAttribute('role', tone === 'error' ? 'alert' : 'status');
+
+    const iconWrap = document.createElement('span');
+    iconWrap.className = 'toast__icon';
+    iconWrap.setAttribute('aria-hidden', 'true');
+    const icon = document.createElement('i');
+    icon.setAttribute('data-lucide', TOAST_ICONS[tone] || 'info');
+    iconWrap.appendChild(icon);
+    toast.appendChild(iconWrap);
+
+    const text = document.createElement('span');
+    text.className = 'toast__text';
+    if (opts.title) {
+      const strong = document.createElement('b');
+      strong.textContent = opts.title;
+      text.appendChild(strong);
+      if (opts.message) text.appendChild(document.createTextNode(' ' + opts.message));
+    } else {
+      text.textContent = opts.message || '';
+    }
+    toast.appendChild(text);
+
+    let timer = null;
+    function dismiss() {
+      if (!toast.isConnected) return;
+      window.clearTimeout(timer);
+      toast.classList.add('is-leaving');
+      window.setTimeout(() => toast.remove(), 200);
+    }
+
+    if (opts.action && opts.action.label) {
+      const actionBtn = document.createElement('button');
+      actionBtn.type = 'button';
+      actionBtn.className = 'toast__action';
+      actionBtn.textContent = opts.action.label;
+      actionBtn.addEventListener('click', () => {
+        dismiss();
+        if (typeof opts.action.onClick === 'function') opts.action.onClick();
+      });
+      toast.appendChild(actionBtn);
+    }
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'toast__close';
+    closeBtn.setAttribute('aria-label', 'Bildirimi kapat');
+    closeBtn.innerHTML = '<i data-lucide="x"></i>';
+    closeBtn.addEventListener('click', dismiss);
+    toast.appendChild(closeBtn);
+
+    toastHost.appendChild(toast);
+    refreshIcons();
+    timer = window.setTimeout(dismiss, duration);
+    return toast;
+  }
+
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-toast-title]');
+    if (!trigger) return;
+    const opts = {
+      title: trigger.dataset.toastTitle || '',
+      message: trigger.dataset.toastMsg || '',
+      tone: trigger.dataset.toastTone || 'info'
+    };
+    if (trigger.dataset.toastUndo) {
+      opts.action = {
+        label: trigger.dataset.toastUndo,
+        onClick: () => showToast({ title: 'Geri alındı', message: 'Silme işlemi geri alındı.', tone: 'success' })
+      };
+    }
+    showToast(opts);
+  });
+
+  /* ── Onay kutusu grubu ── */
+  const checkGroup = $('#checkGroup');
+  if (checkGroup) {
+    const master = $('#checkAll', checkGroup);
+    const items = $$('[data-check-item]', checkGroup);
+    const status = $('#checkStatus', checkGroup);
+
+    function paintChecks() {
+      const on = items.filter((item) => item.getAttribute('aria-checked') === 'true').length;
+      const state = on === 0 ? 'false' : on === items.length ? 'true' : 'mixed';
+      master.setAttribute('aria-checked', state);
+      if (status) status.textContent = on + ' / ' + items.length + ' seçili';
+    }
+
+    master.addEventListener('click', () => {
+      const allOn = items.every((item) => item.getAttribute('aria-checked') === 'true');
+      items.forEach((item) => item.setAttribute('aria-checked', String(!allOn)));
+      paintChecks();
+      announce(allOn ? 'Tüm onay kutuları kaldırıldı.' : 'Tüm onay kutuları seçildi.');
+    });
+
+    items.forEach((item) => {
+      item.addEventListener('click', () => {
+        const next = item.getAttribute('aria-checked') !== 'true';
+        item.setAttribute('aria-checked', String(next));
+        paintChecks();
+        announce(next ? 'Seçenek işaretlendi.' : 'Seçenek kaldırıldı.');
+      });
+    });
+    paintChecks();
+  }
+
+  /* ── Radyo grupları ── */
+  $$('[data-radio-group]').forEach((group) => {
+    const radios = $$('[role="radio"]', group);
+    function selectRadio(radio, focus) {
+      radios.forEach((r) => {
+        const on = r === radio;
+        r.setAttribute('aria-checked', String(on));
+        r.tabIndex = on ? 0 : -1;
+      });
+      if (focus) radio.focus({ preventScroll: true });
+      const title = $('.adw-row__title', radio);
+      announce((title ? title.textContent : 'Seçenek') + ' seçildi.');
+    }
+    radios.forEach((radio, index) => {
+      radio.addEventListener('click', () => selectRadio(radio, false));
+      radio.addEventListener('keydown', (event) => {
+        let next = index;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % radios.length;
+        else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + radios.length) % radios.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = radios.length - 1;
+        else return;
+        event.preventDefault();
+        selectRadio(radios[next], true);
+      });
+    });
+  });
+
+  /* ── Anahtarlar ── */
+  const switches = $$('[data-switch]');
+  const switchStatus = $('#switchStatus');
+  function paintSwitches() {
+    const on = switches.filter((sw) => sw.getAttribute('aria-checked') === 'true').length;
+    if (switchStatus) switchStatus.textContent = on + ' / ' + switches.length + ' açık';
+  }
+  switches.forEach((sw) => {
+    sw.addEventListener('click', () => {
+      const next = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', String(next));
+      paintSwitches();
+      announce(next ? 'Ayar açıldı.' : 'Ayar kapatıldı.');
+    });
+  });
+  if (switches.length) paintSwitches();
+
+  /* ── Açılır katman konumlandırma ── */
+  function positionPopover(trigger, pop, matchWidth) {
+    const rect = trigger.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const gap = 6;
+    const edge = 8;
+
+    let width = matchWidth ? Math.max(rect.width, 180) : Math.max(pop.offsetWidth, rect.width);
+    width = Math.min(width, vw - edge * 2);
+    pop.style.position = 'fixed';
+    pop.style.width = width + 'px';
+    pop.style.minWidth = width + 'px';
+    pop.style.maxWidth = (vw - edge * 2) + 'px';
+
+    let left = rect.left;
+    left = Math.max(edge, Math.min(left, vw - width - edge));
+    pop.style.left = left + 'px';
+
+    const height = pop.offsetHeight;
+    let top = rect.bottom + gap;
+    if (top + height > vh - edge && rect.top - gap - height >= edge) top = rect.top - gap - height;
+    top = Math.max(edge, Math.min(top, vh - height - edge));
+    pop.style.top = top + 'px';
+  }
+
+  /* ── Açılır seçimler ── */
+  function initDropdown(dropdown) {
+    const trigger = $('.dropdown__trigger', dropdown);
+    const menu = $('[role="listbox"]', dropdown);
+    const valueEl = $('.dropdown__value', dropdown);
+    const options = $$('[role="option"]', menu);
+    let open = false;
+    let openScrollX = 0;
+    let openScrollY = 0;
+
+    function setOpen(state, focusSelected) {
+      if (state === open) return;
+      open = state;
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) {
+        openScrollX = window.scrollX;
+        openScrollY = window.scrollY;
+        menu.hidden = false;
+        menu.style.visibility = 'hidden';
+        menu.classList.remove('is-open');
+        positionPopover(trigger, menu, true);
+        void menu.offsetWidth;
+        menu.classList.add('is-open');
+        menu.style.visibility = '';
+        const selected = options.find((o) => o.getAttribute('aria-selected') === 'true') || options[0];
+        if (focusSelected !== false && selected) {
+          try { selected.focus({ preventScroll: true }); } catch (e) {}
+        }
+      } else {
+        menu.hidden = true;
+        menu.classList.remove('is-open');
+      }
+    }
+
+    function choose(option, focusTrigger) {
+      options.forEach((o) => o.setAttribute('aria-selected', String(o === option)));
+      const label = option.textContent.trim();
+      if (valueEl) valueEl.textContent = label;
+      dropdown.dataset.value = option.dataset.value;
+      setOpen(false);
+      if (focusTrigger !== false) trigger.focus({ preventScroll: true });
+      dropdown.dispatchEvent(new CustomEvent('dropdown:change', { bubbles: true, detail: { value: option.dataset.value, label } }));
+      announce(label + ' seçildi.');
+    }
+
+    trigger.addEventListener('click', () => setOpen(!open));
+    trigger.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!open) setOpen(true);
+      }
+    });
+
+    options.forEach((option) => {
+      option.addEventListener('click', (event) => {
+        event.stopPropagation();
+        choose(option);
+      });
+      option.addEventListener('pointerenter', () => {
+        if (open && document.activeElement !== option) {
+          try { option.focus({ preventScroll: true }); } catch (e) {}
+        }
+      });
+    });
+
+    menu.addEventListener('keydown', (event) => {
+      const idx = options.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') { event.preventDefault(); options[(Math.max(idx, 0) + 1) % options.length].focus(); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); options[(idx <= 0 ? options.length : idx) - 1].focus(); }
+      else if (event.key === 'Home') { event.preventDefault(); options[0].focus(); }
+      else if (event.key === 'End') { event.preventDefault(); options[options.length - 1].focus(); }
+      else if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setOpen(false); trigger.focus(); }
+      else if (event.key === 'Tab') { setOpen(false); }
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (!open) return;
+      if (!dropdown.contains(event.target)) setOpen(false);
+    });
+    window.addEventListener('resize', () => { if (open) setOpen(false); });
+    window.addEventListener('scroll', () => {
+      if (open && (window.scrollX !== openScrollX || window.scrollY !== openScrollY)) setOpen(false);
+    }, true);
+
+    return {
+      open: () => setOpen(true),
+      close: () => setOpen(false),
+      chooseByValue: (value) => {
+        const option = options.find((o) => o.dataset.value === value);
+        if (option) choose(option, false);
+      }
+    };
+  }
+
+  $$('.dropdown').forEach((dropdown) => {
+    if ($('[role="listbox"]', dropdown)) initDropdown(dropdown);
+  });
+
+  /* ── Açılır satırlar ── */
+  $$('.expander').forEach((expander) => {
+    const trigger = $('.expander__trigger', expander);
+    const panel = $('.expander__panel', expander);
+    trigger?.addEventListener('click', () => {
+      const open = !expander.classList.contains('is-open');
+      expander.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+      if (panel) {
+        panel.inert = !open;
+        panel.setAttribute('aria-hidden', String(!open));
+      }
+    });
+  });
+
+  /* ── Kaydırıcılar ── */
+  function initSlider(slider, output) {
+    if (!slider) return;
+    const min = Number(slider.getAttribute('aria-valuemin')) || 0;
+    const max = Number(slider.getAttribute('aria-valuemax')) || 100;
+    let value = Number(slider.getAttribute('aria-valuenow')) || 0;
+    const clamp = (n) => Math.max(min, Math.min(max, Math.round(n)));
+
+    function paint(next, speak) {
+      value = clamp(next);
+      slider.setAttribute('aria-valuenow', String(value));
+      slider.setAttribute('aria-valuetext', '%' + value);
+      slider.style.setProperty('--p', String(value));
+      if (output) output.textContent = '%' + value;
+      if (speak) announce('%' + value);
+    }
+
+    function fromClientX(clientX) {
+      const track = $('.slider__track', slider) || slider;
+      const rect = track.getBoundingClientRect();
+      const ratio = rect.width ? (clientX - rect.left) / rect.width : 0;
+      paint(min + ratio * (max - min));
+    }
+
+    slider.addEventListener('pointerdown', (event) => {
+      if (typeof event.button === 'number' && event.button !== 0) return;
+      event.preventDefault();
+      slider.focus({ preventScroll: true });
+      slider.classList.add('is-dragging');
+      try { slider.setPointerCapture(event.pointerId); } catch (e) {}
+      fromClientX(event.clientX);
+    });
+    slider.addEventListener('pointermove', (event) => {
+      if (!slider.classList.contains('is-dragging')) return;
+      fromClientX(event.clientX);
+    });
+    function endDrag(event) {
+      if (!slider.classList.contains('is-dragging')) return;
+      slider.classList.remove('is-dragging');
+      try { slider.releasePointerCapture(event.pointerId); } catch (e) {}
+      announce('%' + value);
+    }
+    slider.addEventListener('pointerup', endDrag);
+    slider.addEventListener('pointercancel', endDrag);
+
+    slider.addEventListener('keydown', (event) => {
+      const step = event.shiftKey ? 5 : 1;
+      let handled = true;
+      switch (event.key) {
+        case 'ArrowRight': case 'ArrowUp': paint(value + step, true); break;
+        case 'ArrowLeft': case 'ArrowDown': paint(value - step, true); break;
+        case 'PageUp': paint(value + 10, true); break;
+        case 'PageDown': paint(value - 10, true); break;
+        case 'Home': paint(min, true); break;
+        case 'End': paint(max, true); break;
+        default: handled = false;
+      }
+      if (handled) event.preventDefault();
+    });
+    paint(value);
+  }
+  initSlider($('#volSlider'), $('#volValue'));
+  initSlider($('#brightSlider'), $('#brightValue'));
+
+  /* ── Seviye çubuğu ── */
+  const levelBar = $('#levelBar');
+  if (levelBar) {
+    const segs = $$('span', levelBar);
+    const levelOut = $('#levelValue');
+    let level = 60;
+    function paintLevel(next) {
+      level = Math.max(0, Math.min(100, Math.round(next / 10) * 10));
+      levelBar.setAttribute('aria-valuenow', String(level));
+      segs.forEach((seg, i) => seg.classList.toggle('is-on', i < level / 10));
+      if (levelOut) levelOut.textContent = String(level);
+    }
+    $('#levelDown')?.addEventListener('click', () => { paintLevel(level - 10); announce('Seviye ' + level); });
+    $('#levelUp')?.addEventListener('click', () => { paintLevel(level + 10); announce('Seviye ' + level); });
+    paintLevel(level);
+  }
+
+  /* ── İlerleme çubuğu ── */
+  const progressStart = $('#progressStart');
+  if (progressStart) {
+    const progressBar = $('#progressBar');
+    const progressFill = $('#progressFill');
+    const progressLabel = $('#progressLabel');
+    const progressBtnLabel = $('.btn__label', progressStart);
+    let progress = 0;
+    let progressTimer = null;
+
+    function paintProgress(next, text) {
+      progress = next;
+      progressBar.setAttribute('aria-valuenow', String(progress));
+      progressFill.style.width = progress + '%';
+      if (progressLabel) progressLabel.textContent = text || (progress >= 100 ? 'Tamamlandı — %100' : 'Yükleniyor… %' + progress);
+    }
+
+    progressStart.addEventListener('click', () => {
+      if (progressTimer) return;
+      paintProgress(0);
+      progressStart.disabled = true;
+      if (progressBtnLabel) progressBtnLabel.textContent = 'Yükleniyor…';
+      announce('Yükleme başladı.');
+      progressTimer = window.setInterval(() => {
+        const next = Math.min(100, progress + 2 + Math.floor(Math.random() * 9));
+        paintProgress(next);
+        if (next >= 100) {
+          window.clearInterval(progressTimer);
+          progressTimer = null;
+          progressStart.disabled = false;
+          if (progressBtnLabel) progressBtnLabel.textContent = 'Tekrar başlat';
+          announce('Yükleme tamamlandı.');
+          showToast({ title: 'Yükleme tamamlandı', message: 'Tüm dosyalar işlendi.', tone: 'success' });
+        }
+      }, 85);
+    });
+    paintProgress(0, 'Hazır — %0');
+  }
+
+  /* ── Görünüm değiştirici (sekmeler) ── */
+  const switcher = $('#viewSwitcher');
+  if (switcher) {
+    const tabs = $$('[role="tab"]', switcher);
+    const indicator = $('.view-switcher__indicator', switcher);
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+
+    function moveIndicator() {
+      const active = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || tabs[0];
+      if (!active || !indicator) return;
+      indicator.style.width = active.offsetWidth + 'px';
+      indicator.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+    }
+
+    function selectTab(index, focus) {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (panels[i]) panels[i].hidden = !on;
+      });
+      if (focus) tabs[index].focus({ preventScroll: true });
+      moveIndicator();
+      announce(tabs[index].textContent.trim() + ' sekmesi seçildi.');
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(index, false));
+      tab.addEventListener('keydown', (event) => {
+        let next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        selectTab(next, true);
+      });
+    });
+
+    moveIndicator();
+    window.addEventListener('resize', moveIndicator);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
+    window.addEventListener('load', moveIndicator);
+  }
+
+  /* ── Açılır menü ── */
+  function initMenu(trigger, menu) {
+    if (!trigger || !menu) return;
+    const items = $$('[role="menuitem"]', menu);
+    let open = false;
+    let openScrollX = 0;
+    let openScrollY = 0;
+
+    function setOpen(state, focusIndex) {
+      if (state === open) return;
+      open = state;
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) {
+        openScrollX = window.scrollX;
+        openScrollY = window.scrollY;
+        menu.hidden = false;
+        menu.style.visibility = 'hidden';
+        menu.classList.remove('is-open');
+        positionPopover(trigger, menu, false);
+        void menu.offsetWidth;
+        menu.classList.add('is-open');
+        menu.style.visibility = '';
+        if (typeof focusIndex === 'number' && items[focusIndex]) {
+          try { items[focusIndex].focus({ preventScroll: true }); } catch (e) {}
+        }
+      } else {
+        menu.hidden = true;
+        menu.classList.remove('is-open');
+      }
+    }
+
+    trigger.addEventListener('click', () => {
+      if (open) setOpen(false);
+      else setOpen(true, 0);
+    });
+    trigger.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown') { event.preventDefault(); setOpen(true, 0); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); setOpen(true, items.length - 1); }
+    });
+    menu.addEventListener('keydown', (event) => {
+      const idx = items.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') { event.preventDefault(); items[(idx + 1) % items.length].focus(); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); items[(idx <= 0 ? items.length : idx) - 1].focus(); }
+      else if (event.key === 'Home') { event.preventDefault(); items[0].focus(); }
+      else if (event.key === 'End') { event.preventDefault(); items[items.length - 1].focus(); }
+      else if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setOpen(false); trigger.focus(); }
+      else if (event.key === 'Tab') { setOpen(false); }
+    });
+    items.forEach((item) => {
+      item.addEventListener('click', () => {
+        setOpen(false);
+        trigger.focus({ preventScroll: true });
+      });
+      item.addEventListener('pointerenter', () => {
+        if (open && document.activeElement !== item) {
+          try { item.focus({ preventScroll: true }); } catch (e) {}
+        }
+      });
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (open && !menu.contains(event.target) && !trigger.contains(event.target)) setOpen(false);
+    });
+    window.addEventListener('resize', () => { if (open) setOpen(false); });
+    window.addEventListener('scroll', () => {
+      if (open && (window.scrollX !== openScrollX || window.scrollY !== openScrollY)) setOpen(false);
+    }, true);
+  }
+  initMenu($('#actionMenuBtn'), $('#actionMenu'));
+
+  /* ── Bildirim çubukları ── */
+  const bannerList = $('#bannerList');
+  if (bannerList) {
+    const banners = $$('[data-banner]', bannerList);
+    const bannerStatus = $('#bannerStatus');
+    const bannerRestore = $('#bannerRestore');
+
+    function paintBanners() {
+      const visible = banners.filter((b) => !b.hidden).length;
+      if (bannerStatus) bannerStatus.textContent = visible + ' / ' + banners.length + ' görünür';
+      if (bannerRestore) bannerRestore.disabled = visible === banners.length;
+    }
+
+    banners.forEach((banner) => {
+      const closeBtn = $('[data-banner-close]', banner);
+      closeBtn?.addEventListener('click', () => {
+        banner.hidden = true;
+        paintBanners();
+        announce('Bildirim kapatıldı.');
+        const remaining = banners.find((b) => !b.hidden);
+        if (remaining) $('[data-banner-close]', remaining)?.focus({ preventScroll: true });
+        else bannerRestore?.focus({ preventScroll: true });
+      });
+    });
+
+    bannerRestore?.addEventListener('click', () => {
+      banners.forEach((b) => { b.hidden = false; });
+      paintBanners();
+      announce('Tüm bildirimler geri getirildi.');
+      $('[data-banner-close]', banners[0])?.focus({ preventScroll: true });
+    });
+    paintBanners();
+  }
+
+  /* ── Diyaloglar ── */
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const dialogOpeners = new Map();
+
+  function openDialog(backdrop, opener, initialFocus) {
+    if (!backdrop) return;
+    dialogOpeners.set(backdrop, opener || document.activeElement);
+    backdrop.hidden = false;
+    rootEl.classList.add('is-locked');
+    window.requestAnimationFrame(() => {
+      if (!backdrop.hidden) backdrop.classList.add('is-open');
+    });
+    const target = typeof initialFocus === 'string' ? $(initialFocus, backdrop) : (initialFocus || $('.dialog', backdrop));
+    window.setTimeout(() => {
+      if (!backdrop.hidden && target && typeof target.focus === 'function') {
+        try { target.focus({ preventScroll: true }); } catch (e) {}
+      }
+    }, 40);
+  }
+
+  function closeDialog(backdrop, restoreFocus) {
+    if (!backdrop || backdrop.hidden) return;
+    const opener = dialogOpeners.get(backdrop);
+    backdrop.classList.remove('is-open');
+    backdrop.hidden = true;
+    dialogOpeners.delete(backdrop);
+    const anyOpen = $$('.dialog-backdrop').some((d) => !d.hidden);
+    if (!anyOpen) rootEl.classList.remove('is-locked');
+    if (restoreFocus !== false && opener && typeof opener.focus === 'function') {
+      opener.focus({ preventScroll: true });
+    }
+  }
+
+  $$('.dialog-backdrop').forEach((backdrop) => {
+    backdrop.addEventListener('pointerdown', (event) => {
+      if (event.target === backdrop) closeDialog(backdrop);
+    });
+    $$('[data-dialog-close]', backdrop).forEach((btn) => {
+      btn.addEventListener('click', () => closeDialog(backdrop));
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const backdrop = $$('.dialog-backdrop').find((d) => !d.hidden);
+    if (!backdrop) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeDialog(backdrop);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusables = $$(FOCUSABLE, backdrop).filter((el) => el.offsetParent !== null);
+    if (!focusables.length) { event.preventDefault(); return; }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+    const idx = focusables.indexOf(active);
+    if (event.shiftKey) {
+      if (idx <= 0) { event.preventDefault(); last.focus(); }
+    } else if (idx === -1 || idx === focusables.length - 1) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  const deleteDialog = $('#deleteDialog');
+  const deleteOpener = $('#openDeleteDialog');
+  deleteOpener?.addEventListener('click', () => openDialog(deleteDialog, deleteOpener, '[data-dialog-close]'));
+  $('#deleteConfirm')?.addEventListener('click', () => {
+    closeDialog(deleteDialog);
+    announce('Not silindi.');
+    showToast({
+      title: 'Not silindi',
+      message: '“Pazar planı” çöp kutusuna taşındı.',
+      tone: 'info',
+      action: {
+        label: 'Geri al',
+        onClick: () => showToast({ title: 'Geri alındı', message: '“Pazar planı” geri yüklendi.', tone: 'success' })
+      }
+    });
+  });
+
+  const folderDialog = $('#folderDialog');
+  const folderOpener = $('#openFolderDialog');
+  const folderForm = $('#folderForm');
+  if (folderForm) {
+    const field = $('#folderNameField');
+    const input = $('#folderName');
+    const msg = $('#folderMsg');
+    const submit = $('#folderSubmit');
+    const submitLabel = $('.btn__label', submit);
+    const idleText = msg.dataset.idle;
+
+    function setFolderState(state, text) {
+      field.classList.toggle('is-invalid', state === 'invalid');
+      field.classList.toggle('is-valid', state === 'valid');
+      field.dataset.state = state;
+      input.setAttribute('aria-invalid', state === 'invalid' ? 'true' : 'false');
+      msg.textContent = state === 'idle' ? idleText : text;
+    }
+
+    function validateFolder() {
+      const value = input.value.trim();
+      if (value.length < 2) {
+        setFolderState('invalid', 'En az 2 karakterlik bir ad yaz.');
+        return false;
+      }
+      setFolderState('valid', 'Bu ad kullanılabilir.');
+      return true;
+    }
+
+    input.addEventListener('input', () => {
+      if (field.dataset.state === 'invalid' || field.dataset.state === 'valid') validateFolder();
+    });
+    input.addEventListener('blur', () => {
+      if (input.value.trim()) validateFolder();
+    });
+
+    folderOpener?.addEventListener('click', () => {
+      folderForm.reset();
+      setFolderState('idle');
+      openDialog(folderDialog, folderOpener, '#folderName');
+    });
+
+    folderForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      if (!validateFolder()) {
+        input.focus();
+        announce('Klasör adı en az 2 karakter olmalı.');
+        return;
+      }
+      const name = input.value.trim();
+      submit.disabled = true;
+      submit.classList.add('is-loading');
+      submit.setAttribute('aria-busy', 'true');
+      if (submitLabel) submitLabel.textContent = 'Oluşturuluyor…';
+      window.setTimeout(() => {
+        submit.disabled = false;
+        submit.classList.remove('is-loading');
+        submit.removeAttribute('aria-busy');
+        if (submitLabel) submitLabel.textContent = 'Oluştur';
+        folderForm.reset();
+        setFolderState('idle');
+        closeDialog(folderDialog);
+        announce('“' + name + '” klasörü oluşturuldu.');
+        showToast({ title: 'Klasör oluşturuldu', message: '“' + name + '” klasörü eklendi.', tone: 'success' });
+      }, 550);
+    });
+  }
+
+  /* ── Tablo: sıralama ve seçim ── */
+  const projectsTable = $('#projectsTable');
+  if (projectsTable) {
+    const tbody = $('#projectsBody');
+    const sortButtons = $$('.th-sort', projectsTable);
+    const collator = new Intl.Collator('tr', { sensitivity: 'base', numeric: true });
+    let sortKey = null;
+    let sortDir = 'asc';
+
+    sortButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.sort;
+        if (sortKey === key) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+        else { sortKey = key; sortDir = 'asc'; }
+        const rows = $$('tr', tbody);
+        rows.sort((a, b) => {
+          const result = key === 'updated'
+            ? Number(a.dataset.updated) - Number(b.dataset.updated)
+            : collator.compare(a.dataset[key] || '', b.dataset[key] || '');
+          return sortDir === 'asc' ? result : -result;
+        });
+        rows.forEach((row) => tbody.appendChild(row));
+        sortButtons.forEach((b) => {
+          const on = b === btn;
+          b.closest('th').setAttribute('aria-sort', on ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none');
+        });
+        announce('Tablo ' + (sortDir === 'asc' ? 'artan' : 'azalan') + ' sıraya dizildi.');
+      });
+    });
+
+    const rowCheckAll = $('#rowCheckAll');
+    const tableStatus = $('#tableStatus');
+    const tableClear = $('#tableClear');
+
+    function paintTableSelection() {
+      const checks = $$('.row-check', tbody);
+      checks.forEach((check) => {
+        check.closest('tr').classList.toggle('is-selected', check.getAttribute('aria-checked') === 'true');
+      });
+      const count = checks.filter((c) => c.getAttribute('aria-checked') === 'true').length;
+      rowCheckAll.setAttribute('aria-checked', count === 0 ? 'false' : count === checks.length ? 'true' : 'mixed');
+      if (tableStatus) tableStatus.textContent = count + ' seçili';
+      if (tableClear) tableClear.disabled = count === 0;
+    }
+
+    tbody.addEventListener('click', (event) => {
+      const check = event.target.closest('.row-check');
+      if (!check) return;
+      const next = check.getAttribute('aria-checked') !== 'true';
+      check.setAttribute('aria-checked', String(next));
+      paintTableSelection();
+      announce(next ? 'Satır seçildi.' : 'Satır seçimi kaldırıldı.');
+    });
+
+    rowCheckAll?.addEventListener('click', () => {
+      const checks = $$('.row-check', tbody);
+      const allOn = checks.every((c) => c.getAttribute('aria-checked') === 'true');
+      checks.forEach((c) => c.setAttribute('aria-checked', String(!allOn)));
+      paintTableSelection();
+      announce(allOn ? 'Tüm satırların seçimi kaldırıldı.' : 'Tüm satırlar seçildi.');
+    });
+
+    tableClear?.addEventListener('click', () => {
+      $$('.row-check', tbody).forEach((c) => c.setAttribute('aria-checked', 'false'));
+      paintTableSelection();
+      announce('Seçim temizlendi.');
+    });
+    paintTableSelection();
+  }
+
+  /* ── Karakter sayacı, arama, parola, e-posta ── */
+  const bioInput = $('#bioInput');
+  const bioCount = $('#bioCount');
+  if (bioInput && bioCount) {
+    const limit = bioInput.maxLength;
+    const paintBio = () => {
+      const len = bioInput.value.length;
+      bioCount.textContent = len + ' / ' + limit;
+      bioCount.classList.toggle('is-near', len >= limit - 15);
+    };
+    bioInput.addEventListener('input', paintBio);
+    paintBio();
+  }
+
+  const searchEntry = $('#searchEntry');
+  const searchInput = $('#searchInput');
+  const searchClear = $('#searchClear');
+  if (searchEntry && searchInput) {
+    const paintSearch = () => searchEntry.classList.toggle('has-value', searchInput.value.length > 0);
+    searchInput.addEventListener('input', paintSearch);
+    searchClear?.addEventListener('click', () => {
+      searchInput.value = '';
+      paintSearch();
+      searchInput.focus();
+      announce('Arama temizlendi.');
+    });
+    paintSearch();
+  }
+
+  const pwToggle = $('#pwToggle');
+  const pwEntry = $('#pwEntry');
+  const pwInput = $('#pwInput');
+  if (pwToggle && pwInput) {
+    pwToggle.addEventListener('click', () => {
+      const show = pwToggle.getAttribute('aria-pressed') !== 'true';
+      pwToggle.setAttribute('aria-pressed', String(show));
+      pwToggle.setAttribute('aria-label', show ? 'Parolayı gizle' : 'Parolayı göster');
+      pwInput.type = show ? 'text' : 'password';
+      if (pwEntry) pwEntry.dataset.reveal = String(show);
+      announce(show ? 'Parola görünür.' : 'Parola gizlendi.');
+    });
+  }
+
+  const emailInput = $('#emailInput');
+  const emailField = $('#emailField');
+  const emailMsg = $('#emailMsg');
+  if (emailInput && emailField) {
+    const idleText = emailMsg ? emailMsg.dataset.idle : '';
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function paintEmail(state) {
+      emailField.classList.toggle('is-invalid', state === 'invalid');
+      emailField.classList.toggle('is-valid', state === 'valid');
+      emailField.dataset.state = state;
+      emailInput.setAttribute('aria-invalid', state === 'invalid' ? 'true' : 'false');
+      if (emailMsg) {
+        emailMsg.textContent = state === 'valid'
+          ? 'Adres biçimi geçerli.'
+          : state === 'invalid' ? 'Geçerli bir adres yaz (ör. ada@stüdyo.com).' : idleText;
+      }
+    }
+    function validateEmail() {
+      const value = emailInput.value.trim();
+      if (!value) { paintEmail('idle'); return true; }
+      const ok = emailPattern.test(value);
+      paintEmail(ok ? 'valid' : 'invalid');
+      return ok;
+    }
+    emailInput.addEventListener('blur', validateEmail);
+    emailInput.addEventListener('input', () => {
+      if (emailField.dataset.state === 'invalid' || emailField.dataset.state === 'valid') validateEmail();
+    });
+    paintEmail('idle');
+  }
+
+  /* ── Kaydet düğmesi ── */
+  const saveBtn = $('#saveBtn');
+  if (saveBtn) {
+    const saveLabel = $('.btn__label', saveBtn);
+    let saveBusy = false;
+    saveBtn.addEventListener('click', () => {
+      if (saveBusy) return;
+      saveBusy = true;
+      const original = saveLabel ? saveLabel.textContent : 'Kaydet';
+      saveBtn.classList.remove('is-done');
+      saveBtn.classList.add('is-loading');
+      saveBtn.setAttribute('aria-busy', 'true');
+      if (saveLabel) saveLabel.textContent = 'Kaydediliyor…';
+      window.setTimeout(() => {
+        saveBtn.classList.remove('is-loading');
+        saveBtn.removeAttribute('aria-busy');
+        saveBtn.classList.add('is-done');
+        if (saveLabel) saveLabel.textContent = 'Kaydedildi';
+        announce('Kaydedildi.');
+        showToast({ title: 'Kaydedildi', message: 'Değişiklikler güvenle saklandı.', tone: 'success' });
+        window.setTimeout(() => {
+          saveBtn.classList.remove('is-done');
+          if (saveLabel) saveLabel.textContent = original;
+          saveBusy = false;
+        }, 1900);
+      }, 1000);
+    });
+  }
+
+  /* ── Geçişli düğmeler, gruplar ve etiketler ── */
+  const toggleBtn = $('#toggleBtn');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const on = toggleBtn.getAttribute('aria-pressed') !== 'true';
+      toggleBtn.setAttribute('aria-pressed', String(on));
+      const label = $('.btn__label', toggleBtn);
+      if (label) label.textContent = on ? 'Takiptesin' : 'Takip et';
+      announce(on ? 'Takip ediliyor.' : 'Takip bırakıldı.');
+    });
+  }
+
+  $$('[data-btn-group]').forEach((group) => {
+    const buttons = $$('button', group);
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        announce(button.textContent.trim() + ' aralığı seçildi.');
+      });
+    });
+  });
+
+  $$('[data-tag]').forEach((tag) => {
+    tag.addEventListener('click', () => {
+      const on = tag.getAttribute('aria-pressed') !== 'true';
+      tag.setAttribute('aria-pressed', String(on));
+      announce(tag.textContent.trim() + ' etiketi ' + (on ? 'seçildi' : 'kaldırıldı') + '.');
+    });
+  });
+
+  /* ── Durum sayfası düğmeleri ── */
+  $('#statusClear')?.addEventListener('click', () => {
+    announce('Filtreler temizlendi.');
+    showToast({ title: 'Filtreler temizlendi', message: 'Tüm notlar yeniden listeleniyor.', tone: 'info' });
+  });
+
+  const statusRetry = $('#statusRetry');
+  if (statusRetry) {
+    const retryLabel = $('.btn__label', statusRetry);
+    let retryBusy = false;
+    statusRetry.addEventListener('click', () => {
+      if (retryBusy) return;
+      retryBusy = true;
+      statusRetry.classList.remove('is-done');
+      statusRetry.classList.add('is-loading');
+      if (retryLabel) retryLabel.textContent = 'Bağlanıyor…';
+      window.setTimeout(() => {
+        statusRetry.classList.remove('is-loading');
+        statusRetry.classList.add('is-done');
+        if (retryLabel) retryLabel.textContent = 'Bağlandı';
+        announce('Bağlantı kuruldu.');
+        showToast({ title: 'Bağlantı kuruldu', message: 'Bekleyen istekler gönderildi.', tone: 'success' });
+        window.setTimeout(() => {
+          statusRetry.classList.remove('is-done');
+          if (retryLabel) retryLabel.textContent = 'Tekrar dene';
+          retryBusy = false;
+        }, 2600);
+      }, 1200);
+    });
+  }
+
+  refreshIcons();
+})();
+</script>
+</body>
+</html>
+
