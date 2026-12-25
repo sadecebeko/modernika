@@ -13,6 +13,10 @@
 </p>
 
 <p align="center">
+  <sub><strong>Sürüm:</strong> v0.8.0 · İlk sürüm</sub>
+</p>
+
+<p align="center">
   <img src="modernika-tanitim.png" alt="Modernika tanıtım görseli" width="100%">
 </p>
 
